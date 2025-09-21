@@ -1,6 +1,25 @@
+/**
+ * file:    gameoflife1.c
+ * author:  e2402230
+ * date:    21.09.2025
+ * version: 1.0
+ *
+ * brief: Game of lifen säännöt
+Each cell with one or no neighbours' dies, as if by loneliness.
+Each cell with four or more neighbours dies, as if by overpopulation.
+Each cell with two or three neighbours survives.
+Each cell with three neighbours becomes populated.
+ *
+ *
+ *
+ * This software is released under the GPL License.
+ */
+
+/* Includes */
 #include <stdio.h>
 #include <string.h>
 
+/* Definitions and Constants */
 #define COLUMNS 9
 
 struct cell
@@ -52,7 +71,7 @@ int main()
   int boardB, boardA, row, column;
 
   // pelin valitseminen
-  printf("Choose Your Game\n");
+  printf("Choose Your Game Of Life\n");
   printf("1. Blinker\n");
   printf("2. Glider\n");
   int peli;
@@ -117,7 +136,7 @@ int main()
   int maxGenerations = 3; // max generaatio niin ei ole ikuinen loop
   while (HasLiveCells(board) && generation <= maxGenerations)
   {
-    // 1) Laske future kaikille
+    //  Laske future kaikille
     for (row = 0; row < 9; row++)
     {
       for (column = 0; column < 9; column++)
@@ -140,12 +159,12 @@ int main()
       }
     }
 
-    // 2) Kopioi future → current
+    // 2 Kopioi future → current
     for (row = 0; row < 9; row++)
       for (column = 0; column < 9; column++)
         board[row][column].current = board[row][column].future;
 
-    // 3) Tulosta current
+    // 3 Tulosta current
     printf("Generation %d:\n", generation++);
     for (row = 0; row < 9; row++)
     {
@@ -159,3 +178,24 @@ int main()
   getchar();
   getchar();
 }
+/**
+ * brief: License Information
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
