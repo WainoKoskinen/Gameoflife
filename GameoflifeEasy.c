@@ -22,6 +22,14 @@ Each cell with three neighbours becomes populated.
 /* Definitions and Constants */
 #define COLUMNS 9
 
+initscr();
+    start_color();
+    init_pair(1, COLOR_BLUE, COLOR_BLACK); // sininen täyttö
+    cbreak();
+    noecho();
+
+
+
 struct cell
 {
   int current; /* current situation, which is visible on screen */
@@ -55,13 +63,17 @@ else
     board[row][column].future = (LiveNeighbors == 3 || LiveNeighbors == 4) ? 1 : 0; // syntyy, jos 3 tai 4 naapuria
             }
 
+
+           
         // Kopioi future → current
         for (int row = 0; row < 9; row++)
             for (int column = 0; column < 9; column++)
                 board[row][column].current = board[row][column].future;
 
+
+                clear();
         // Tulosta
-        printf("Generation %d:\n", generation++);
+        mvprintw("Generation %d:\n", generation++);
         for (int row = 0; row < 9; row++) {
             for (int column = 0; column < 9; column++)
                 printf("%d ", board[row][column].current);
