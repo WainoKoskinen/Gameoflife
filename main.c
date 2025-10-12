@@ -26,11 +26,14 @@ int main() {
         BiomeMenu();
     } else if(NewGameSettings == 1){
         PopulationMenu();
-    } else {
-        /// tähä starttti!
+    } else if(NewGameSettings == 2) {
+        Boardsize();
+        
+    } else{
+        //tähän starttti!
     }
 
-    easygame_start();
+    start_game();
 
     
     return 0;

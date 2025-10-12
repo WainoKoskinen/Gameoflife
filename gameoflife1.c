@@ -17,10 +17,14 @@ Each cell with three neighbours becomes populated.
 
 /* Includes */
 #include <stdio.h>
+#include <ncurses.h>
 
 
 /* Definitions and Constants */
 #define COLUMNS 9
+#define BIGBOARD 1
+#define SMALLBOARD 2
+
 
 struct cell
 {
@@ -40,6 +44,10 @@ void start_game()
     board[5][5].current = 1;
 
   
+    initscr();
+start_color();
+init_pair(1, COLOR_RED, COLOR_RED);
+init_pair(2, COLOR_BLACK, COLOR_WHITE);
 
      int generation = 1;
     int maxGenerations = 3;
@@ -59,18 +67,31 @@ void start_game()
             for (int column = 0; column < 9; column++)
                 board[row][column].current = board[row][column].future;
 
+                clear();
         // Tulosta
-        printf("Generation %d:\n", generation++);
-        for (int row = 0; row < 9; row++) {
-            for (int column = 0; column < 9; column++)
-                printf("%d ", board[row][column].current);
-            printf("\n");
+        mvprintw(0,0,"Generation %d:\n", generation++);
+      for (int row = 0; row < 9; row++) {
+            move(row + 1, 0);
+            for (int column = 0; column < 9; column++) {
+                if (board[row][column].current == 1) {
+                    attron(COLOR_PAIR(1));  // blue background
+                    printw("  ");           // print two spaces for a “cell”
+                    attroff(COLOR_PAIR(1));
+                } else {
+                    attron(COLOR_PAIR(2));  // white background
+                    printw("  ");
+                    attroff(COLOR_PAIR(2));
+                }
+            }
         }
-        printf("\n");
+
+        refresh();
+        napms(1000); 
     }
-    printf("Press Enter to exit...");
-  getchar();
-  getchar();
+
+    mvprintw(12, 0, "Press any key to exit...");
+    getch();
+    endwin(); 
 }
 
 
