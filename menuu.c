@@ -1,4 +1,5 @@
 #include <ncurses.h>
+#include "Boardsize.h"
 
 void start_game();
 
@@ -260,10 +261,11 @@ int PopulationMenu() {
     }
 }
 
-int Boardsize() {
+BoardSize Boardsize() {
     int highlight = 0;
     int choice = -1;
     int c;
+
 
     char *options[2] = { "Big", "Small" };
 
@@ -286,17 +288,12 @@ int Boardsize() {
 
         switch (c) {
             case KEY_UP:
-                highlight--;
-                if (highlight < 0) highlight = 1;
-                break;
             case KEY_DOWN:
-                highlight++;
-                if (highlight > 1) highlight = 0;
+                highlight = 1 - highlight;
                 break;
             case 10: // Enter
-                choice = highlight;
                 delwin(win);
-                return choice; 
+                return (highlight == 0) ? LARGE_BOARD : SMALL_BOARD;
         }
     }
 }

@@ -1,9 +1,17 @@
 
 #include <stdio.h>
+#include "Boardsize.h"
 
 // prototyypit molemmista tiedostoista
 int menu();
 void start_game();
+int menu();
+int GameSettings();
+int NewGame();
+int fileMenu();
+BoardSize Boardsize();
+void start_game(BoardSize size);
+
 
 int main() {
       int valinta = menu();   // menu: Play tai Quit
@@ -20,21 +28,21 @@ int main() {
         fileMenu();
     }
 
-    int NewGameSettings = NewGame();
+  /*  int NewGameSettings = NewGame();
 
     if(NewGameSettings == 0){
         BiomeMenu();
     } else if(NewGameSettings == 1){
         PopulationMenu();
-    } else if(NewGameSettings == 2) {
+    } else if(NewGameSettings == 2){
         Boardsize();
-        
     } else{
-        //tähän starttti!
-    }
+        return 0;
+    } */
 
-    start_game();
-
+    int New = NewGame();
+   BoardSize size = Boardsize(); //tallennetaan käyttäjän koko
+    start_game(size);
     
     return 0;
 }

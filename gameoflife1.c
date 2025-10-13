@@ -18,13 +18,7 @@ Each cell with three neighbours becomes populated.
 /* Includes */
 #include <stdio.h>
 #include <ncurses.h>
-
-
-/* Definitions and Constants */
-#define COLUMNS 9
-#define BIGBOARD 1
-#define SMALLBOARD 2
-
+#include "Boardsize.h"
 
 struct cell
 {
@@ -32,30 +26,30 @@ struct cell
   int future;  /* temporary calculation area for next round calculation */
 };
 
-int CountLiveNeighbors(struct cell board[9][9], int row, int column);
-int HasLiveCells(struct cell board[9][9]);
+int CountLiveNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col);
+int HasLiveCells(int rows, int cols, struct cell board[rows][cols]);
 
-void start_game()
+void start_game(BoardSize size)
 {
-    struct cell board[9][9] = {0};
+    struct cell board[size.rows][size.cols];
+
     board[4][3].current = 1;
     board[4][4].current = 1;
     board[4][5].current = 1;
-    board[5][5].current = 1;
 
   
     initscr();
 start_color();
-init_pair(1, COLOR_RED, COLOR_RED);
+init_pair(1, COLOR_BLUE, COLOR_BLUE);
 init_pair(2, COLOR_BLACK, COLOR_WHITE);
 
      int generation = 1;
     int maxGenerations = 3;
-    while (HasLiveCells(board) && generation <= maxGenerations) {
+    while (HasLiveCells(size.rows, size.cols, board) && generation <= maxGenerations) {
         // Laske future
-        for (int row = 0; row < 9; row++)
-            for (int column = 0; column < 9; column++) {
-                int LiveNeighbors = CountLiveNeighbors(board, row, column);
+        for (int row = 0; row < size.rows; row++)
+            for (int column = 0; column < size.cols; column++) {
+                int LiveNeighbors = CountLiveNeighbors(size.rows, size.cols, board, row, column);
                 if (board[row][column].current == 1)
                     board[row][column].future = (LiveNeighbors < 2 || LiveNeighbors > 3) ? 0 : 1;
                 else
@@ -63,16 +57,16 @@ init_pair(2, COLOR_BLACK, COLOR_WHITE);
             }
 
         // Kopioi future → current
-        for (int row = 0; row < 9; row++)
-            for (int column = 0; column < 9; column++)
+        for (int row = 0; row < size.rows; row++)
+            for (int column = 0; column < size.cols; column++)
                 board[row][column].current = board[row][column].future;
 
                 clear();
         // Tulosta
         mvprintw(0,0,"Generation %d:\n", generation++);
-      for (int row = 0; row < 9; row++) {
+      for (int row = 0; row < size.rows; row++) {
             move(row + 1, 0);
-            for (int column = 0; column < 9; column++) {
+            for (int column = 0; column < size.cols; column++) {
                 if (board[row][column].current == 1) {
                     attron(COLOR_PAIR(1));  // blue background
                     printw("  ");           // print two spaces for a “cell”
@@ -98,7 +92,7 @@ init_pair(2, COLOR_BLACK, COLOR_WHITE);
 
 
 // funktio, jolla katsotaan elävän solun naaurit
-int CountLiveNeighbors(struct cell board[9][9], int row, int column)
+int CountLiveNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col)
 {
   int sum = 0;
   int rowi, columni;
@@ -111,8 +105,8 @@ int CountLiveNeighbors(struct cell board[9][9], int row, int column)
         continue;
 
       int neighborRow = row + rowi;
-      int neighborCol = column + columni;
-      if (neighborRow >= 0 && neighborRow < 9 && neighborCol >= 0 && neighborCol < 9)
+      int neighborCol = col + columni;
+      if (neighborRow >= 0 && neighborRow < rows && neighborCol >= 0 && neighborCol < cols)
       {
         sum += board[neighborRow][neighborCol].current;
       }
@@ -123,10 +117,10 @@ int CountLiveNeighbors(struct cell board[9][9], int row, int column)
 }
 
 // tarkistaa onko laudalla eläviä soluja
-int HasLiveCells(struct cell board[9][9])
+int HasLiveCells(int rows, int cols, struct cell board[rows][cols])
 {
-  for (int row = 0; row < 9; row++)
-    for (int col = 0; col < 9; col++)
+  for (int row = 0; row < rows; row++)
+    for (int col = 0; col < cols; col++)
       if (board[row][col].current == 1)
         return 1;
   return 0;

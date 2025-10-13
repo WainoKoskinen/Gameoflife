@@ -90,12 +90,12 @@ else
         }
 
         refresh();
-        napms(1000); // wait 1 second
+        napms(1000); 
     }
 
     mvprintw(12, 0, "Press any key to exit...");
     getch();
-    endwin(); // 
+    endwin(); 
 }
 
 
