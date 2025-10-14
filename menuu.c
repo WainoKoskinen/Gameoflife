@@ -114,7 +114,8 @@ int GameSettings()
 
 int selected_biome = -1;       
 int selected_population = -1;
-
+BoardSize Boardsize();
+BoardSize selected_board;
 int NewGame()
 {
     initscr();
@@ -157,19 +158,26 @@ int NewGame()
       switch (choice) {
             case KEY_UP:
                 highlight--;
-                if (highlight < 0) highlight = 2;
+                if (highlight < 0) highlight = 3;
                 break;
             case KEY_DOWN:
                 highlight++;
-                if (highlight > 2) highlight = 0;
+                if (highlight > 3) highlight = 0;
                 break;
+                
             case 10: // Enter
                 if (highlight == 0)
                     selected_biome = BiomeMenu();
                 else if (highlight == 1)
                     selected_population = PopulationMenu();
-                else
-                    return 2; // Start
+                else if(highlight == 2)
+                selected_board = Boardsize();
+                     else if (highlight == 3)
+                {
+                    delwin(win);
+                    endwin();
+                    return 3; // Start game
+                }
                 break;
         }
     }

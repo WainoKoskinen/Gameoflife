@@ -19,6 +19,7 @@ Each cell with three neighbours becomes populated.
 #include <stdio.h>
 #include <ncurses.h>
 #include "Boardsize.h"
+#include <string.h>
 
 struct cell
 {
@@ -33,18 +34,25 @@ void start_game(BoardSize size)
 {
     struct cell board[size.rows][size.cols];
 
+    memset(board, 0, sizeof(board)); //tällä taulukon nollaus
+
     board[4][3].current = 1;
     board[4][4].current = 1;
     board[4][5].current = 1;
+    board[5][5].current = 1;
+    board[10][10].current = 1;
+board[11][10].current = 1;
+  board[10][11].current = 1;
+  board[11][11].current = 1;
+  board[11][12].current = 1;
 
-  
     initscr();
 start_color();
 init_pair(1, COLOR_BLUE, COLOR_BLUE);
 init_pair(2, COLOR_BLACK, COLOR_WHITE);
 
      int generation = 1;
-    int maxGenerations = 3;
+    int maxGenerations = 10;
     while (HasLiveCells(size.rows, size.cols, board) && generation <= maxGenerations) {
         // Laske future
         for (int row = 0; row < size.rows; row++)
@@ -62,8 +70,8 @@ init_pair(2, COLOR_BLACK, COLOR_WHITE);
                 board[row][column].current = board[row][column].future;
 
                 clear();
-        // Tulosta
-        mvprintw(0,0,"Generation %d:\n", generation++);
+        
+        
       for (int row = 0; row < size.rows; row++) {
             move(row + 1, 0);
             for (int column = 0; column < size.cols; column++) {
@@ -80,10 +88,10 @@ init_pair(2, COLOR_BLACK, COLOR_WHITE);
         }
 
         refresh();
-        napms(1000); 
+        napms(1000);  //ajastin nopeudesta
     }
 
-    mvprintw(12, 0, "Press any key to exit...");
+    
     getch();
     endwin(); 
 }
