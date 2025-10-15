@@ -1,4 +1,4 @@
-
+#include <ncurses.h>
 #include <stdio.h>
 #include "Boardsize.h"
 
@@ -11,9 +11,11 @@ int NewGame();
 int fileMenu();
 BoardSize Boardsize();
 void start_game(BoardSize size);
+int maxGenerations;
 
 
 int main() {
+    initscr();
       int valinta = menu();   // menu: Play tai Quit
     if (valinta == 1) {
         return 0;
@@ -42,7 +44,16 @@ int main() {
 
     int New = NewGame();
    BoardSize size = Boardsize(); //tallennetaan käyttäjän koko
+  cbreak();           // Sallii syötteen ilman Enter-puskurointia
+echo(); 
+   printw("How many rounds\n");
+   refresh();
+
+   scanw("%d", &maxGenerations );
+   getch();
+   refresh();
     start_game(size);
     
     return 0;
+    endwin(); 
 }

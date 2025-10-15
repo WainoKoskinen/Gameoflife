@@ -41,11 +41,7 @@ board[3][4].current = 1;
     board[4][5].current = 1;
     board[5][5].current = 1;
 
-    board[10][10].current = 1;
-board[11][10].current = 1;
-  board[10][11].current = 1;
-  board[11][11].current = 1;
-  board[11][12].current = 1;
+    
 
     initscr();
 start_color();
@@ -53,15 +49,7 @@ init_pair(1, COLOR_BLUE, COLOR_BLUE);
 init_pair(2, COLOR_BLACK, COLOR_WHITE);
 
      int generation = 1;
-    int maxGenerations;
-     cbreak();        // Sallii syötteen ilman Enter-puskurointia
-    echo();
-    printw("How many rounds\n");
-    refresh(); 
   
-    scanw("%d", &maxGenerations );
-    refresh();
-    getch(); 
     while (HasLiveCells(size.rows, size.cols, board) && generation <= maxGenerations) {
         // Laske future
         for (int row = 0; row < size.rows; row++)

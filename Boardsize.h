@@ -10,5 +10,12 @@ typedef struct{
 #define SMALL_BOARD (BoardSize){16, 16}
 #define LARGE_BOARD (BoardSize){25, 30}
 
+typedef struct {
+  int current;
+  int future;
+}Cell;
+
+extern int maxGenerations; 
+
 #endif
 
