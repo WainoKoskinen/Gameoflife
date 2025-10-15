@@ -8,7 +8,7 @@ typedef struct{
     }BoardSize;
 
 #define SMALL_BOARD (BoardSize){16, 16}
-#define LARGE_BOARD (BoardSize){38, 38}
+#define LARGE_BOARD (BoardSize){25, 30}
 
 #endif
 
