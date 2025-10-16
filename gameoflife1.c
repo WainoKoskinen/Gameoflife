@@ -44,12 +44,23 @@ void start_game(BoardSize size, GameMode mode)
         board[4][4].current = 2;
         board[4][5].current = 2;
         board[5][5].current = 2;
-    } else {
+    } else if(mode == NORMAL_MODE) {
         board[3][4].current = 1;
         board[4][3].current = 1;
         board[4][4].current = 1;
         board[4][5].current = 1;
         board[5][5].current = 1;
+    } else{
+board[3][4].current = 2;
+        board[4][3].current = 2;
+        board[4][4].current = 2;
+        board[4][5].current = 2;
+        board[5][5].current = 2;
+  board[9][9].current = 1;
+        board[9][10].current = 1;
+        board[10][10].current = 1;
+        board[10][11].current = 1;
+        board[11][10].current = 1;
     }
 
     initscr();

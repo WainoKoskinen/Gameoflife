@@ -228,46 +228,60 @@ int BiomeMenu() {
     }
 }
 
-int PopulationMenu() {
-    int highlight = 0;
-    int choice = -1;
-    int c;
+GameMode PopulationMenu() 
+{
+    initscr();
+    cbreak();
+    noecho();
 
-    char *options[2] = { "1 Population", "2 populations" };
+    int height = 10;
+    int width = 20;
 
-    WINDOW *win = newwin(5, 20, (LINES-15)/2, (COLS+30)/2);
+    int starty = (LINES - height) / 2;
+    int startx = (COLS - width) / 2;
+
+    WINDOW *win = newwin(height, width, starty, startx);
     box(win, 0, 0);
     keypad(win, TRUE);
 
-    while (1) {
+    char *choices[3] = {"Normal", "Fast", "Both"};
+    int highlight = 0;
+    int choice;
+
+    while (1)
+    {
         werase(win);
         box(win, 0, 0);
 
-        for (int i = 0; i < 2; i++) {
-            if (i == highlight) wattron(win, A_REVERSE);
-            mvwprintw(win, i+1, 1, "%s", options[i]);
-            if (i == highlight) wattroff(win, A_REVERSE);
+        for (int i = 0; i < 3; i++)
+        {
+            if (i == highlight)
+                wattron(win, A_REVERSE);
+            mvwprintw(win, i + 1, 1, "%s", choices[i]);
+            wattroff(win, A_REVERSE);
         }
-
         wrefresh(win);
-        c = wgetch(win);
 
-        switch (c) {
+        choice = wgetch(win);
+        switch (choice) {
             case KEY_UP:
                 highlight--;
-                if (highlight < 0) highlight = 1;
+                if (highlight < 0) highlight = 2;
                 break;
             case KEY_DOWN:
                 highlight++;
-                if (highlight > 1) highlight = 0;
+                if (highlight > 2) highlight = 0;
                 break;
             case 10: // Enter
-                choice = highlight;
                 delwin(win);
-                return choice; // 0 = Snow, 1 = Forest
+                endwin();
+                if (highlight == 0) return NORMAL_MODE;
+                else if (highlight == 1) return FAST_MODE;
+                else return BOTH_MODE;
         }
     }
 }
+
 
 BoardSize Boardsize() {
     int highlight = 0;

@@ -12,7 +12,7 @@ int NewGame();
 int fileMenu();
 
 int maxGenerations;
-
+GameMode PopulationMenu();
 
 int main() {
     initscr();
@@ -43,25 +43,35 @@ int main() {
     } */
 
     int New = NewGame();
-   BoardSize size = Boardsize(); //tallennetaan käyttäjän koko
-  cbreak();           // Sallii syötteen ilman Enter-puskurointia
+   BoardSize size = Boardsize(); 
+    GameMode mode = PopulationMenu();
+  cbreak();          
 echo(); 
  int choi;
+ /*GameMode mode;
     printw("Valitse pelin tila:\n");
     printw("1 - Normaali eliö\n");
     printw("2 - Nopea eliö\n");
+     printw("3 - molemmat\n");
     printw("Valintasi: ");
     refresh();
     scanw("%d", &choi);
     refresh();
 
-    GameMode mode = (choi == 2) ? FAST_MODE : NORMAL_MODE;
+    
+if (choi == 2) {
+    mode = FAST_MODE;
+} else if (choi == 3) {
+    mode = BOTH_MODE;
+} else {
+    mode = NORMAL_MODE;
+} */
 
    printw("How many rounds\n");
    refresh();
 
    scanw("%d", &maxGenerations );
-  
+ 
    start_game(size, mode);
 
 
