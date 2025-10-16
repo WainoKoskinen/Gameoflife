@@ -26,100 +26,161 @@ struct cell
   int current; /* current situation, which is visible on screen */
   int future;  /* temporary calculation area for next round calculation */
 };
-
+int CountFastNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col);
 int CountLiveNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col);
 int HasLiveCells(int rows, int cols, struct cell board[rows][cols]);
 
-void start_game(BoardSize size)
+void start_game(BoardSize size, GameMode mode)
 {
     struct cell board[size.rows][size.cols];
 
-    memset(board, 0, sizeof(board)); //tällä taulukon nollaus
-board[3][4].current = 1;
-    board[4][3].current = 1;
-    board[4][4].current = 1;
-    board[4][5].current = 1;
-    board[5][5].current = 1;
+    // Taulukon nollaus
+    memset(board, 0, sizeof(board));
 
-    
+    //alku board
+    if (mode == FAST_MODE) {
+        board[3][4].current = 2;
+        board[4][3].current = 2;
+        board[4][4].current = 2;
+        board[4][5].current = 2;
+        board[5][5].current = 2;
+    } else {
+        board[3][4].current = 1;
+        board[4][3].current = 1;
+        board[4][4].current = 1;
+        board[4][5].current = 1;
+        board[5][5].current = 1;
+    }
 
     initscr();
-start_color();
-init_pair(1, COLOR_BLUE, COLOR_BLUE);
-init_pair(2, COLOR_BLACK, COLOR_WHITE);
+    start_color();
+    init_pair(1, COLOR_BLUE, COLOR_BLUE);   // normaali solu
+    init_pair(2, COLOR_BLACK, COLOR_WHITE); // tyhjä solu
+    init_pair(3, COLOR_RED, COLOR_RED);     // nopea solu
 
-     int generation = 1;
-  
-    while (HasLiveCells(size.rows, size.cols, board) && generation <= maxGenerations) {
+    int generation = 1;
+
+    while ((HasLiveCells(size.rows, size.cols, board) || HasFastLiveCells(size.rows, size.cols, board))
+           && generation <= maxGenerations)
+    {
         // Laske future
-        for (int row = 0; row < size.rows; row++)
-            for (int column = 0; column < size.cols; column++) {
-                int LiveNeighbors = CountLiveNeighbors(size.rows, size.cols, board, row, column);
-                if (board[row][column].current == 1)
-                    board[row][column].future = (LiveNeighbors < 2 || LiveNeighbors > 3) ? 0 : 1;
+        // Laske future
+for (int row = 0; row < size.rows; row++)
+{
+    for (int column = 0; column < size.cols; column++)
+    {
+        int liveNeighbors = CountLiveNeighbors(size.rows, size.cols, board, row, column);
+        int fastNeighbors = CountFastNeighbors(size.rows, size.cols, board, row, column);
+
+        switch(board[row][column].current) {
+            case 1: // normaali solu
+                if(liveNeighbors < 2 || liveNeighbors > 3)
+                    board[row][column].future = 0; // kuolee
                 else
-                    board[row][column].future = (LiveNeighbors == 3) ? 1 : 0;
-            }
+                    board[row][column].future = 1; // selviytyy
+                break;
 
-        // Kopioi future → current
+            case 2: // nopea solu
+                if(liveNeighbors < 1 || liveNeighbors > 4)
+                    board[row][column].future = 0; // kuolee
+                else
+                    board[row][column].future = 2; // selviytyy
+                break;
+
+            case 0: // tyhjä solu
+                if(liveNeighbors == 3 && fastNeighbors == 0)
+                    board[row][column].future = 1; // syntyy normaali solu
+                else if(fastNeighbors >= 1 && (liveNeighbors == 2 || liveNeighbors == 3))
+                    board[row][column].future = 2; // syntyy nopea solu
+                else
+                    board[row][column].future = 0; // pysyy tyhjänä
+                break;
+        }
+    }
+}
+
+
+        // Kopioi futuresta current
         for (int row = 0; row < size.rows; row++)
+        {
             for (int column = 0; column < size.cols; column++)
+            {
                 board[row][column].current = board[row][column].future;
+            }
+        }
 
-                clear();
+        clear();
+
         
-        
-      for (int row = 0; row < size.rows; row++) {
+        for (int row = 0; row < size.rows; row++)
+        {
             move(row + 1, 0);
-            for (int column = 0; column < size.cols; column++) {
-                if (board[row][column].current == 1) {
-                    attron(COLOR_PAIR(1));  // blue background
-                    printw("  ");           // print two spaces for a “cell”
+            for (int column = 0; column < size.cols; column++)
+            {
+                if (board[row][column].current == 1)
+                {
+                    attron(COLOR_PAIR(1));
+                    printw("  ");
                     attroff(COLOR_PAIR(1));
-                } else {
-                    attron(COLOR_PAIR(2));  // white background
+                }
+                else if (board[row][column].current == 2)
+                {
+                    attron(COLOR_PAIR(3));
+                    printw("  ");
+                    attroff(COLOR_PAIR(3));
+                }
+                else
+                {
+                    attron(COLOR_PAIR(2));
                     printw("  ");
                     attroff(COLOR_PAIR(2));
                 }
             }
         }
+
         generation++;
         refresh();
-        napms(1000);  //ajastin nopeudesta
+        napms(1000); 
     }
 
-    
     getch();
-    endwin(); 
+    endwin();
 }
+
 
 
 
 
 // funktio, jolla katsotaan elävän solun naaurit
-int CountLiveNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col)
-{
-  int sum = 0;
-  int rowi, columni;
-
-  for (rowi = -1; rowi <= 1; rowi++)
-  { // looppaa kaikki 8 naapuria sen takia (-1)-1
-    for (columni = -1; columni <= 1; columni++)
-    {
-      if (rowi == 0 && columni == 0)
-        continue;
-
-      int neighborRow = row + rowi;
-      int neighborCol = col + columni;
-      if (neighborRow >= 0 && neighborRow < rows && neighborCol >= 0 && neighborCol < cols)
-      {
-        sum += board[neighborRow][neighborCol].current;
-      }
+int CountLiveNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col) {
+    int sum = 0; // laskee kaikkien elävien solujen määrän (1 tai 2)
+    for (int i = -1; i <= 1; i++) {
+        for (int j = -1; j <= 1; j++) {
+            if (i == 0 && j == 0) continue;
+            int r = row + i;
+            int c = col + j;
+            if (r >= 0 && r < rows && c >= 0 && c < cols) {
+                if (board[r][c].current > 0)
+                    sum++; // kaikki elävät solut lasketaan 1
+            }
+        }
     }
-  }
-
-  return sum;
+    return sum;
 }
+int CountFastNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col) {
+    int sum = 0;
+    for(int i=-1;i<=1;i++){
+        for(int j=-1;j<=1;j++){
+            if(i==0 && j==0) continue;
+            int r = row+i, c = col+j;
+            if(r>=0 && r<rows && c>=0 && c<cols){
+                if(board[r][c].current==2) sum++;
+            }
+        }
+    }
+    return sum;
+}
+
 
 // tarkistaa onko laudalla eläviä soluja
 int HasLiveCells(int rows, int cols, struct cell board[rows][cols])
@@ -131,6 +192,14 @@ int HasLiveCells(int rows, int cols, struct cell board[rows][cols])
   return 0;
 }
 
+int HasFastLiveCells(int rows, int cols, struct cell board[rows][cols])
+{
+  for (int row = 0; row < rows; row++)
+    for (int col = 0; col < cols; col++)
+      if (board[row][col].current == 2)
+        return 1;
+  return 0;
+}
 
 
 

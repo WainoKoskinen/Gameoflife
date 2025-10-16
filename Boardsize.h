@@ -17,5 +17,13 @@ typedef struct {
 
 extern int maxGenerations; 
 
+typedef enum {
+  NORMAL_MODE = 1,
+  FAST_MODE= 2
+} GameMode;
+
+BoardSize Boardsize();
+void start_game(BoardSize size, GameMode mode);
+
 #endif
 

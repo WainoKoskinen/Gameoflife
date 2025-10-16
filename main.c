@@ -4,13 +4,13 @@
 
 // prototyypit molemmista tiedostoista
 int menu();
-void start_game();
-int menu();
+
+
+
 int GameSettings();
 int NewGame();
 int fileMenu();
-BoardSize Boardsize();
-void start_game(BoardSize size);
+
 int maxGenerations;
 
 
@@ -46,14 +46,26 @@ int main() {
    BoardSize size = Boardsize(); //tallennetaan käyttäjän koko
   cbreak();           // Sallii syötteen ilman Enter-puskurointia
 echo(); 
+ int choi;
+    printw("Valitse pelin tila:\n");
+    printw("1 - Normaali eliö\n");
+    printw("2 - Nopea eliö\n");
+    printw("Valintasi: ");
+    refresh();
+    scanw("%d", &choi);
+    refresh();
+
+    GameMode mode = (choi == 2) ? FAST_MODE : NORMAL_MODE;
+
    printw("How many rounds\n");
    refresh();
 
    scanw("%d", &maxGenerations );
-   getch();
-   refresh();
-    start_game(size);
-    
+  
+   start_game(size, mode);
+
+
+        endwin(); 
     return 0;
-    endwin(); 
+    
 }
