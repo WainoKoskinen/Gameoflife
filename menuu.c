@@ -131,6 +131,7 @@ int NewGame()
     WINDOW *win = newwin(height, width, starty, startx);
     box(win, 0, 0);
     keypad(win, TRUE); // allow arrow keys
+     wrefresh(win);
 
     char *choices[4] = {
         "Biome",
@@ -176,6 +177,8 @@ int NewGame()
                 {
                     delwin(win);
                     endwin();
+                    touchwin(stdscr);
+                refresh();
                     return 3; // Start game
                 }
                 break;
@@ -197,6 +200,7 @@ int BiomeMenu() {
     WINDOW *win = newwin(5, 20, (LINES-15)/2, (COLS+30)/2); //uuden ikkunan luonti
     box(win, 0, 0);
     keypad(win, TRUE);
+    wrefresh(win);
 
     while (1) {
         werase(win);
@@ -223,6 +227,8 @@ int BiomeMenu() {
             case 10: // Enter
                 choice = highlight;
                 delwin(win);
+                touchwin(stdscr);
+                refresh();
                 return choice; // 0 = Snow, 1 = Forest
         }
     }
@@ -234,15 +240,14 @@ GameMode PopulationMenu()
     cbreak();
     noecho();
 
-    int height = 10;
-    int width = 20;
 
-    int starty = (LINES - height) / 2;
-    int startx = (COLS - width) / 2;
 
-    WINDOW *win = newwin(height, width, starty, startx);
+   
+
+    WINDOW *win = newwin(5, 20, (LINES-15)/2, (COLS+30)/2);
     box(win, 0, 0);
     keypad(win, TRUE);
+     wrefresh(win);
 
     char *choices[3] = {"Normal", "Fast", "Both"};
     int highlight = 0;
@@ -275,6 +280,8 @@ GameMode PopulationMenu()
             case 10: // Enter
                 delwin(win);
                 endwin();
+                 touchwin(stdscr);
+                refresh();
                 if (highlight == 0) return NORMAL_MODE;
                 else if (highlight == 1) return FAST_MODE;
                 else return BOTH_MODE;
@@ -294,6 +301,7 @@ BoardSize Boardsize() {
     WINDOW *win = newwin(5, 20, (LINES-15)/2, (COLS+30)/2);
     box(win, 0, 0);
     keypad(win, TRUE);
+     wrefresh(win);
 
     while (1) {
         werase(win);
@@ -315,6 +323,8 @@ BoardSize Boardsize() {
                 break;
             case 10: // Enter
                 delwin(win);
+                  touchwin(stdscr);
+                refresh();
                 return (highlight == 0) ? LARGE_BOARD : SMALL_BOARD;
         }
     }
