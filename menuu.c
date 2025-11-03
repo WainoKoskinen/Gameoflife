@@ -1,9 +1,9 @@
 #include <ncurses.h>
 #include "Boardsize.h"
 
-void start_game();
 
-int menu()
+
+int menu(void)
 {
     initscr();
     cbreak();
@@ -55,7 +55,7 @@ int menu()
     }
 }
 
-int GameSettings()
+int GameSettings(void)
 {
 
     initscr();
@@ -113,9 +113,7 @@ int GameSettings()
 }
 
 int selected_biome = -1;       
-int selected_population = -1;
-BoardSize Boardsize();
-BoardSize selected_board;
+
 int NewGame()
 {
     initscr();
@@ -170,7 +168,7 @@ int NewGame()
                 if (highlight == 0)
                     selected_biome = BiomeMenu();
                 else if (highlight == 1)
-                    selected_population = PopulationMenu();
+                    selected_mode = PopulationMenu();
                 else if(highlight == 2)
                 selected_board = Boardsize();
                      else if (highlight == 3)
@@ -190,7 +188,7 @@ int NewGame()
 
 
 
-int BiomeMenu() {
+int BiomeMenu(void) {
     int highlight = 0;
     int choice = -1;
     int c;
@@ -234,7 +232,7 @@ int BiomeMenu() {
     }
 }
 
-GameMode PopulationMenu() 
+GameMode PopulationMenu(void) 
 {
     initscr();
     cbreak();
@@ -290,7 +288,7 @@ GameMode PopulationMenu()
 }
 
 
-BoardSize Boardsize() {
+BoardSize Boardsize(void) {
     int highlight = 0;
     int choice = -1;
     int c;
@@ -330,7 +328,7 @@ BoardSize Boardsize() {
     }
 }
 
-int fileMenu()
+int fileMenu(void)
 {
     char *options[2] = { "Blinker", "Glider" };
     return 0;

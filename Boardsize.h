@@ -1,11 +1,12 @@
 #ifndef BOARDSIZE_H
 #define BOARDSIZE_H
 
+#include <ncurses.h>
 
 typedef struct{
       int rows;
       int cols;
-    }BoardSize;
+    } BoardSize;
 
 #define SMALL_BOARD (BoardSize){16, 16}
 #define LARGE_BOARD (BoardSize){25, 30}
@@ -13,9 +14,9 @@ typedef struct{
 typedef struct {
   int current;
   int future;
-}Cell;
+} cell;
 
-extern int maxGenerations; 
+
 
 typedef enum {
   NORMAL_MODE = 1,
@@ -23,9 +24,21 @@ typedef enum {
   BOTH_MODE = 3
 } GameMode;
 
-GameMode PopulationMenu();
-BoardSize Boardsize();
+
+int BiomeMenu(void);
+GameMode PopulationMenu(void);
+BoardSize Boardsize(void);
 void start_game(BoardSize size, GameMode mode);
+int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);
+int HasLiveCells(int rows, int cols, cell board[rows][cols]);
+void start_game(BoardSize size, GameMode mode);
+int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int col);
+int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int col);
+
+//extern globaalit muuttujat
+extern int maxGenerations;
+extern BoardSize selected_board;
+extern GameMode selected_mode;
 
 #endif
 

@@ -26,13 +26,14 @@ struct cell
   int current; /* current situation, which is visible on screen */
   int future;  /* temporary calculation area for next round calculation */
 };
-int CountFastNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col);
-int CountLiveNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col);
-int HasLiveCells(int rows, int cols, struct cell board[rows][cols]);
+int CountFastNeighbors(int rows, int cols,  cell board[rows][cols], int row, int col);
+int CountLiveNeighbors(int rows, int cols,  cell board[rows][cols], int row, int col);
+int HasLiveCells(int rows, int cols, cell board[rows][cols]);
+int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);
 
 void start_game(BoardSize size, GameMode mode)
 {
-    struct cell board[size.rows][size.cols];
+     cell board[size.rows][size.cols];
 
     // Taulukon nollaus
     memset(board, 0, sizeof(board));
@@ -63,7 +64,7 @@ board[3][4].current = 2;
         board[11][10].current = 1;
     }
 
-    initscr();
+
     start_color();
     init_pair(1, COLOR_BLUE, COLOR_BLUE);   // normaali solu
     init_pair(2, COLOR_BLACK, COLOR_WHITE); // tyhjä solu
@@ -74,7 +75,7 @@ board[3][4].current = 2;
     while ((HasLiveCells(size.rows, size.cols, board) || HasFastLiveCells(size.rows, size.cols, board))
            && generation <= maxGenerations)
     {
-        // Laske future
+       
         // Laske future
 for (int row = 0; row < size.rows; row++)
 {
@@ -155,7 +156,7 @@ for (int row = 0; row < size.rows; row++)
     }
 
     getch();
-    endwin();
+    
 }
 
 
@@ -163,7 +164,7 @@ for (int row = 0; row < size.rows; row++)
 
 
 // funktio, jolla katsotaan elävän solun naaurit
-int CountLiveNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col) {
+int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int col) {
     int sum = 0; // laskee kaikkien elävien solujen määrän (1 tai 2)
     for (int i = -1; i <= 1; i++) {
         for (int j = -1; j <= 1; j++) {
@@ -178,7 +179,7 @@ int CountLiveNeighbors(int rows, int cols, struct cell board[rows][cols], int ro
     }
     return sum;
 }
-int CountFastNeighbors(int rows, int cols, struct cell board[rows][cols], int row, int col) {
+int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int col) {
     int sum = 0;
     for(int i=-1;i<=1;i++){
         for(int j=-1;j<=1;j++){
@@ -194,7 +195,7 @@ int CountFastNeighbors(int rows, int cols, struct cell board[rows][cols], int ro
 
 
 // tarkistaa onko laudalla eläviä soluja
-int HasLiveCells(int rows, int cols, struct cell board[rows][cols])
+int HasLiveCells(int rows, int cols, cell board[rows][cols])
 {
   for (int row = 0; row < rows; row++)
     for (int col = 0; col < cols; col++)
@@ -203,7 +204,7 @@ int HasLiveCells(int rows, int cols, struct cell board[rows][cols])
   return 0;
 }
 
-int HasFastLiveCells(int rows, int cols, struct cell board[rows][cols])
+int HasFastLiveCells(int rows, int cols,cell board[rows][cols])
 {
   for (int row = 0; row < rows; row++)
     for (int col = 0; col < cols; col++)
