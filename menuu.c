@@ -111,8 +111,7 @@ int GameSettings(void)
         }
     }
 }
-
-int selected_biome = -1;       
+   
 
 int NewGame()
 {
@@ -188,7 +187,7 @@ int NewGame()
 
 
 
-int BiomeMenu(void) {
+Biome BiomeMenu(void) {
     int highlight = 0;
     int choice = -1;
     int c;
@@ -227,7 +226,11 @@ int BiomeMenu(void) {
                 delwin(win);
                 touchwin(stdscr);
                 refresh();
-                return choice; // 0 = Snow, 1 = Forest
+                
+                if (highlight == 0)
+                    return BIOME_SNOW;
+                else
+                    return BIOME_FOREST;
         }
     }
 }

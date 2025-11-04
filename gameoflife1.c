@@ -31,7 +31,8 @@ int CountLiveNeighbors(int rows, int cols,  cell board[rows][cols], int row, int
 int HasLiveCells(int rows, int cols, cell board[rows][cols]);
 int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);
 
-void start_game(BoardSize size, GameMode mode)
+
+void start_game(BoardSize size, GameMode mode, Biome biome)
 {
      cell board[size.rows][size.cols];
 
@@ -67,8 +68,13 @@ board[3][4].current = 2;
 
     start_color();
     init_pair(1, COLOR_BLUE, COLOR_BLUE);   // normaali solu
-    init_pair(2, COLOR_BLACK, COLOR_WHITE); // tyhjä solu
     init_pair(3, COLOR_RED, COLOR_RED);     // nopea solu
+
+    if (biome == BIOME_SNOW){ // Snow
+    init_pair(2, COLOR_BLACK, COLOR_WHITE);} // tyhjä solu
+    else{ // Forest
+    init_pair(2, COLOR_BLACK, COLOR_GREEN);} // tyhjä solu
+
 
     int generation = 1;
 

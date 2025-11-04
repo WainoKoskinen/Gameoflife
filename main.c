@@ -11,6 +11,7 @@ int fileMenu(void);
 int maxGenerations = 0;
 BoardSize selected_board;
 GameMode selected_mode;
+Biome selected_biome;
 
 int main() {
     initscr();
@@ -42,7 +43,7 @@ clear();
 
    scanw("%d", &maxGenerations );
  
-   start_game(selected_board, selected_mode);
+   start_game(selected_board, selected_mode, selected_biome);
 
 
         endwin(); 

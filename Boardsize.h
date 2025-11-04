@@ -24,14 +24,22 @@ typedef enum {
   BOTH_MODE = 3
 } GameMode;
 
+typedef enum {
+    BIOME_SNOW = 0,
+    BIOME_FOREST = 1
+} Biome;
 
-int BiomeMenu(void);
+
+
+
 GameMode PopulationMenu(void);
 BoardSize Boardsize(void);
-void start_game(BoardSize size, GameMode mode);
+Biome BiomeMenu(void);
+
+void start_game(BoardSize size, GameMode mode,Biome Biome);
 int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);
 int HasLiveCells(int rows, int cols, cell board[rows][cols]);
-void start_game(BoardSize size, GameMode mode);
+void start_game(BoardSize size, GameMode mode,Biome Biome);
 int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int col);
 int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int col);
 
@@ -39,6 +47,7 @@ int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int 
 extern int maxGenerations;
 extern BoardSize selected_board;
 extern GameMode selected_mode;
+extern Biome selected_biome;
 
 #endif
 
