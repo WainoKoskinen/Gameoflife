@@ -8,8 +8,8 @@ typedef struct{
       int cols;
     } BoardSize;
 
-#define SMALL_BOARD (BoardSize){16, 16}
-#define LARGE_BOARD (BoardSize){25, 30}
+#define SMALL_BOARD (BoardSize){25, 16}
+#define LARGE_BOARD (BoardSize){40, 45}
 
 typedef struct {
   int current;
@@ -29,6 +29,11 @@ typedef enum {
     BIOME_FOREST = 1
 } Biome;
 
+
+typedef enum{
+  Blinker = 1,
+  Glider = 2
+} ready;
 
 
 

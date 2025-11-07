@@ -5,7 +5,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
 
 # Lähdekoodit ja objektitiedostot
-SRCS = main.c gameoflife1.c menuu.c
+SRCS = main.c gameoflife1.c menuu.c file.c
 OBJS = $(SRCS:.c=.o)
 
 # Lopullisen ohjelman nimi
@@ -19,7 +19,7 @@ $(TARGET): $(OBJS)
 	$(CC) $(OBJS) -o $(TARGET) -lncurses
 
 # Yleinen sääntö .c -> .o
-%.o: %.c Boardsize.h
+%.o: %.c Boardsize.h filemenu.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Poistaa väliaikaiset tiedostot
