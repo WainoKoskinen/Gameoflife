@@ -1,11 +1,14 @@
+/* Menu valikko tehty moodlen videoiden ohjeiden mukaan*/
+
+
 #include <ncurses.h>
 #include "Boardsize.h"
 
-
+#include <string.h>
 
 int menu(void)
 {
-    initscr();
+    
     cbreak();
     noecho();
 
@@ -49,7 +52,7 @@ int menu(void)
             highlight = (highlight + 1) % 2;
             break;
         case 10: // Enter
-            endwin();
+            
             return highlight; // 0 = Play, 1 = Quit
         }
     }
@@ -106,7 +109,7 @@ int GameSettings(void)
             highlight = (highlight + 1) % 2;
             break;
         case 10: // Enter
-            endwin();
+            
             return highlight;
         }
     }
@@ -173,7 +176,7 @@ int NewGame()
                      else if (highlight == 3)
                 {
                     delwin(win);
-                    endwin();
+                
                     touchwin(stdscr);
                 refresh();
                     return 3; // Start game
@@ -189,7 +192,7 @@ int NewGame()
 
 Biome BiomeMenu(void) {
     int highlight = 0;
-    int choice = -1;
+    
     int c;
 
     char *options[2] = { "Snow", "Forest" };
@@ -222,7 +225,7 @@ Biome BiomeMenu(void) {
                 if (highlight > 1) highlight = 0;
                 break;
             case 10: // Enter
-                choice = highlight;
+               
                 delwin(win);
                 touchwin(stdscr);
                 refresh();
@@ -237,7 +240,7 @@ Biome BiomeMenu(void) {
 
 GameMode PopulationMenu(void) 
 {
-    initscr();
+  
     cbreak();
     noecho();
 
@@ -280,7 +283,7 @@ GameMode PopulationMenu(void)
                 break;
             case 10: // Enter
                 delwin(win);
-                endwin();
+               
                  touchwin(stdscr);
                 refresh();
                 if (highlight == 0) return NORMAL_MODE;
@@ -293,7 +296,7 @@ GameMode PopulationMenu(void)
 
 BoardSize Boardsize(void) {
     int highlight = 0;
-    int choice = -1;
+    
     int c;
 
 
@@ -335,7 +338,7 @@ ready fileMenu(void)
 {
     
      int highlight = 0;
-    int choice = -1;
+  
     int c;
 
    char *options[2] = { "Blinker", "Glider" };
@@ -368,7 +371,7 @@ ready fileMenu(void)
                 if (highlight > 1) highlight = 0;
                 break;
             case 10: // Enter
-                choice = highlight;
+                
                 delwin(win);
                 touchwin(stdscr);
                 refresh();
@@ -379,4 +382,52 @@ ready fileMenu(void)
                  return Glider; //glider
         }
     }
+}
+
+int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols])
+{
+      // Nollaa koko lauta ensin (tärkeää muureille)
+    memset(board, 0, sizeof(cell) * rows * cols);
+    
+    FILE *file = fopen(filename, "r");
+    if (file == NULL)
+    {
+        // Ei löydy tiedostoa
+        return 0; 
+    }
+
+   
+
+    int row = 1; // Aloitetaan riviltä 1 (muurin sisäpuoli)
+    int col = 1; // Aloitetaan sarakkeesta 1 (muurin sisäpuoli)
+
+    char ch;
+    while ((ch = fgetc(file)) != EOF)
+    {
+        // Tarkistetaan, että pysytään laudan sisällä (ennen muuria)
+        if (row >= rows - 1 || col >= cols - 1) {
+            // Kuvio on liian iso, lopetetaan lataus
+            break; 
+        }
+
+        if (ch == '1')
+        {
+            board[row][col].current = 1; // Aseta normaali solu
+            col++;
+        }
+        else if (ch == '0' || ch == ' ')
+        {
+            board[row][col].current = 0; // Varmistetaan tyhjä (vaikka memset teki jo)
+            col++;
+        }
+        else if (ch == '\n') // Rivinvaihto
+        {
+            row++;
+            col = 1; // Palauta sarake muurin viereen
+        }
+        // Kaikki muut merkit (kuten välilyönnit) ohitetaan
+    }
+
+    fclose(file);
+    return 1; // 1 = onnistui
 }

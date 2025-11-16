@@ -2,14 +2,17 @@
 #define BOARDSIZE_H
 
 #include <ncurses.h>
+//vakio koot
+#define SMALL_BOARD (BoardSize){25, 16}
+#define LARGE_BOARD (BoardSize){40, 45}
 
+
+//tyyppimäärittelyt struct
 typedef struct{
       int rows;
       int cols;
     } BoardSize;
 
-#define SMALL_BOARD (BoardSize){25, 16}
-#define LARGE_BOARD (BoardSize){40, 45}
 
 typedef struct {
   int current;
@@ -17,7 +20,8 @@ typedef struct {
 } cell;
 
 
-
+//tyyppimäärittelyt enum
+//enumin avulla pystyy käyttämään nimiä eikä numeroita, jonka takia selkeempäö
 typedef enum {
   NORMAL_MODE = 1,
   FAST_MODE= 2,
@@ -36,19 +40,22 @@ typedef enum{
 } ready;
 
 
-
+/* menuu.c:ssä määritellyt funktiot */
 GameMode PopulationMenu(void);
 BoardSize Boardsize(void);
 Biome BiomeMenu(void);
+int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols]);
 
-void start_game(BoardSize size, GameMode mode,Biome Biome);
+/* gameoflife1.c:ssä määritellyt funktiot */
+void start_game(BoardSize size, GameMode mode, Biome Biome, cell board[size.rows][size.cols]);
 int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);
 int HasLiveCells(int rows, int cols, cell board[rows][cols]);
-void start_game(BoardSize size, GameMode mode,Biome Biome);
 int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int col);
 int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int col);
 
 //extern globaalit muuttujat
+// "extern" sana kertoo kaikille muille tiedostoille, että "nämä muuttujat
+// ovat olemassa, voitte käyttää niitä."
 extern int maxGenerations;
 extern BoardSize selected_board;
 extern GameMode selected_mode;

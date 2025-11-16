@@ -15,57 +15,25 @@ Each cell with three neighbours becomes populated.
  * This software is released under the GPL License.
  */
 
+
 /* Includes */
 #include <stdio.h>
 #include <ncurses.h>
 #include "Boardsize.h"
 #include <string.h>
 
-struct cell
-{
-  int current; /* current situation, which is visible on screen */
-  int future;  /* temporary calculation area for next round calculation */
-};
+/*tämän tiedoston sisäiset funktiot */
 int CountFastNeighbors(int rows, int cols,  cell board[rows][cols], int row, int col);
 int CountLiveNeighbors(int rows, int cols,  cell board[rows][cols], int row, int col);
 int HasLiveCells(int rows, int cols, cell board[rows][cols]);
 int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);
 
 
-void start_game(BoardSize size, GameMode mode, Biome biome)
+//pääfunktio
+void start_game(BoardSize size, GameMode mode, Biome biome, cell board[size.rows][size.cols])
 {
-     cell board[size.rows][size.cols];
 
-    // Taulukon nollaus
-    memset(board, 0, sizeof(board));
-
-    //alku board
-    if (mode == FAST_MODE) {
-        board[3][4].current = 2;
-        board[4][3].current = 2;
-        board[4][4].current = 2;
-        board[4][5].current = 2;
-        board[5][5].current = 2;
-    } else if(mode == NORMAL_MODE) {
-        board[3][4].current = 1;
-        board[4][3].current = 1;
-        board[4][4].current = 1;
-        board[4][5].current = 1;
-        board[5][5].current = 1;
-    } else{
-board[3][4].current = 2;
-        board[4][3].current = 2;
-        board[4][4].current = 2;
-        board[4][5].current = 2;
-        board[5][5].current = 2;
-  board[9][9].current = 1;
-        board[9][10].current = 1;
-        board[10][10].current = 1;
-        board[10][11].current = 1;
-        board[11][10].current = 1;
-    }
-
-
+    //väriasetukset
     start_color();
     init_pair(1, COLOR_BLUE, COLOR_BLUE);   // normaali solu
     init_pair(3, COLOR_RED, COLOR_RED);     // nopea solu
@@ -75,50 +43,96 @@ board[3][4].current = 2;
     else{ // Forest
     init_pair(2, COLOR_BLACK, COLOR_GREEN);} // tyhjä solu
 
-
+    
     int generation = 1;
 
+
+
+    //pääsilmukka. jatkuu niin kauan kuin kierroksia on
     while ((HasLiveCells(size.rows, size.cols, board) || HasFastLiveCells(size.rows, size.cols, board))
            && generation <= maxGenerations)
     {
        
-        // Laske future
-for (int row = 0; row < size.rows; row++)
+        // Käy läpi vain aktiivisen pelialueen, eli "muurien" sisäpuoli.
+for (int row = 1; row < size.rows -1; row++)
 {
-    for (int column = 0; column < size.cols; column++)
+    for (int column = 1; column < size.cols -1; column++)
     {
+        // Lasketaan naapurit KULLEKIN solulle
         int liveNeighbors = CountLiveNeighbors(size.rows, size.cols, board, row, column);
         int fastNeighbors = CountFastNeighbors(size.rows, size.cols, board, row, column);
 
-        switch(board[row][column].current) {
-            case 1: // normaali solu
-                if(liveNeighbors < 2 || liveNeighbors > 3)
-                    board[row][column].future = 0; // kuolee
-                else
-                    board[row][column].future = 1; // selviytyy
+        // Päätetään solun future sen current tilan perusteella
+      switch(board[row][column].current) {
+            case 1: // normaali solu säännöt
+                if (biome == BIOME_SNOW) {
+                    // Snow Selviytyy vain tasan 3 naapurilla
+                    if(liveNeighbors != 3)
+                        board[row][column].future = 0; 
+                    else
+                        board[row][column].future = 1; 
+                } else {
+                    // NORMAALI forest Selviytyy 2 tai 3 naapurilla
+                    if(liveNeighbors < 2 || liveNeighbors > 3)
+                        board[row][column].future = 0; 
+                    else
+                        board[row][column].future = 1;
+                        
+                }
                 break;
 
-            case 2: // nopea solu
-                if(liveNeighbors < 1 || liveNeighbors > 4)
-                    board[row][column].future = 0; // kuolee
-                else
-                    board[row][column].future = 2; // selviytyy
+            case 2: // nopea solu säännöt
+                if (biome == BIOME_SNOW) {
+                    // Snow Selviytyy 2 tai 3 nopealla naapurilla
+                    if(fastNeighbors < 2 || fastNeighbors > 3)
+                        board[row][column].future = 0; 
+                    else
+                        board[row][column].future = 2; 
+                } else {
+                    // NORMAALI forest Selviytyy 1-4 nopealla naapurilla
+                    if(fastNeighbors < 1 || fastNeighbors > 4)
+                        board[row][column].future = 0; 
+                    else
+                        board[row][column].future = 2; 
+                }
                 break;
 
-            case 0: // tyhjä solu
-                if(liveNeighbors == 3 && fastNeighbors == 0)
-                    board[row][column].future = 1; // syntyy normaali solu
-                else if(fastNeighbors >= 1 && (liveNeighbors == 2 || liveNeighbors == 3))
-                    board[row][column].future = 2; // syntyy nopea solu
+            case 0: // tyhjä solu säännöt
+            if (mode == NORMAL_MODE) 
+            {
+                // NORMAL-tilassa vain sinisiä voi syntyä
+                if (liveNeighbors == 3)
+                    board[row][column].future = 1;
                 else
-                    board[row][column].future = 0; // pysyy tyhjänä
-                break;
-        }
-    }
-}
+                    board[row][column].future = 0;
+            } 
+            else if (mode == FAST_MODE) 
+            {
+                // FAST-tilassa vain punaisia voi syntyä
+                if (fastNeighbors == 3)
+                    board[row][column].future = 2;
+                else
+                    board[row][column].future = 0;
+            }
+            else //  BOTH MODE
+            {
+                // Molemmat tyypit voivat syntyä
+                if(liveNeighbors == 3)
+                    board[row][column].future = 1;
+                else if(fastNeighbors == 3)
+                    board[row][column].future = 2;
+                else
+                    board[row][column].future = 0;
+            }
+            break;
+    
+         }
+      }
+ }
 
 
         // Kopioi futuresta current
+        // Tämä silmukka käy läpi koko laudan (myös muurit) jotta muurit pysyvät nollana.
         for (int row = 0; row < size.rows; row++)
         {
             for (int column = 0; column < size.cols; column++)
@@ -129,7 +143,7 @@ for (int row = 0; row < size.rows; row++)
 
         clear();
 
-        
+        // Piirretään pelilauta (riviltä 1 alkaen)
         for (int row = 0; row < size.rows; row++)
         {
             move(row + 1, 0);
@@ -137,18 +151,21 @@ for (int row = 0; row < size.rows; row++)
             {
                 if (board[row][column].current == 1)
                 {
+                    // Piirrä normaali solu (sininen)
                     attron(COLOR_PAIR(1));
-                    printw("  ");
+                    printw("  ");// Kaksi välilyöntiä tekee solusta neliön
                     attroff(COLOR_PAIR(1));
                 }
                 else if (board[row][column].current == 2)
                 {
+                    // Piirrä nopea solu (punainen)
                     attron(COLOR_PAIR(3));
                     printw("  ");
                     attroff(COLOR_PAIR(3));
                 }
                 else
                 {
+                    // Piirrä tyhjä solu (taustaväri)
                     attron(COLOR_PAIR(2));
                     printw("  ");
                     attroff(COLOR_PAIR(2));
@@ -158,7 +175,7 @@ for (int row = 0; row < size.rows; row++)
 
         generation++;
         refresh();
-        napms(1000); 
+        napms(1000);  
     }
 
     getch();
@@ -171,6 +188,9 @@ for (int row = 0; row < size.rows; row++)
 
 // funktio, jolla katsotaan elävän solun naaurit
 int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int col) {
+  // Reunasoluilla ei ole naapureita
+   
+
     int sum = 0; // laskee kaikkien elävien solujen määrän (1 tai 2)
     for (int i = -1; i <= 1; i++) {
         for (int j = -1; j <= 1; j++) {
@@ -178,7 +198,7 @@ int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int 
             int r = row + i;
             int c = col + j;
             if (r >= 0 && r < rows && c >= 0 && c < cols) {
-                if (board[r][c].current > 0)
+                if (board[r][c].current == 1)
                     sum++; // kaikki elävät solut lasketaan 1
             }
         }
@@ -186,6 +206,9 @@ int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int 
     return sum;
 }
 int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int col) {
+      // Reunasoluilla ei ole naapureita
+  
+
     int sum = 0;
     for(int i=-1;i<=1;i++){
         for(int j=-1;j<=1;j++){
@@ -203,8 +226,8 @@ int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int 
 // tarkistaa onko laudalla eläviä soluja
 int HasLiveCells(int rows, int cols, cell board[rows][cols])
 {
-  for (int row = 0; row < rows; row++)
-    for (int col = 0; col < cols; col++)
+  for (int row = 1; row < rows - 1; row++)
+    for (int col = 1; col < cols - 1; col++)
       if (board[row][col].current == 1)
         return 1;
   return 0;
@@ -212,8 +235,8 @@ int HasLiveCells(int rows, int cols, cell board[rows][cols])
 
 int HasFastLiveCells(int rows, int cols,cell board[rows][cols])
 {
-  for (int row = 0; row < rows; row++)
-    for (int col = 0; col < cols; col++)
+  for (int row = 1; row < rows - 1; row++)
+    for (int col = 1; col < cols - 1; col++)
       if (board[row][col].current == 2)
         return 1;
   return 0;
