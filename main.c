@@ -15,6 +15,29 @@ BoardSize selected_board;
 GameMode selected_mode;
 Biome selected_biome;
 
+void HandleEndGame(int rows, int cols, cell board[rows][cols])
+{
+    clear(); 
+    mvprintw(10, 10, "Game Over!");
+    mvprintw(12, 10, "Press 's' to save results to file, or any other key to exit.");
+    refresh();
+
+    int ch = getch();
+    if (ch == 's' || ch == 'S')
+    {
+        // 1. Tallenna pelilauta (Ending conditions)
+        savePattern("last_game.txt", rows, cols, board);
+
+        // 2. Tallenna asetukset (Configuration)
+        saveConfig("config.txt", selected_board, selected_mode, selected_biome, maxGenerations);
+
+        mvprintw(14, 10, "Game saved to 'last_game.txt' and 'config.txt'");
+        mvprintw(15, 10, "Press any key to quit.");
+        refresh();
+        getch();
+    }
+}
+
 int main() {
     initscr();
      cbreak();
@@ -45,17 +68,18 @@ int main() {
 
       cell board[selected_board.rows][selected_board.cols];
 
-       if (pattern == Blinker) // TAI (pattern == 1)
+       if (pattern == Blinker) 
 {
     loadPattern("Bllinker.txt", selected_board.rows, selected_board.cols, board);
 }
-else // Tämä on Glider (pattern == 2)
+else // Glider 
 {
     loadPattern("Glider.txt", selected_board.rows, selected_board.cols, board);
 }
     
       start_game(selected_board, selected_mode, selected_biome, board);
-      
+
+      HandleEndGame(selected_board.rows, selected_board.cols, board);
       
     } else {
        
@@ -68,7 +92,7 @@ else // Tämä on Glider (pattern == 2)
              // Käyttäjä ei painanut "Start", joten lopetetaan
              endwin();
              return 0;
-        }}
+        }
  
 clear();
    printw("How many rounds\n");
@@ -106,8 +130,8 @@ clear();
     }
  
    start_game(selected_board, selected_mode, selected_biome, board);
-
-getch();
+HandleEndGame(selected_board.rows, selected_board.cols, board);
+}
         endwin(); 
     return 0;
   

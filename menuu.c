@@ -22,6 +22,7 @@ int menu(void)
     box(win, 0, 0);
     keypad(win, TRUE); // allow arrow keys
 
+  
     char *choices[2] = {
         "Play",
         "Quit",
@@ -33,11 +34,18 @@ int menu(void)
     {
         werase(win);
         box(win, 0, 0);
+
+        //gameoflife teksti
+        wattron(win, A_BOLD | A_UNDERLINE);      
+        mvwprintw(win, 1, 9, "Game of Life");    
+        wattroff(win, A_BOLD | A_UNDERLINE);
+
+
         for (int i = 0; i < 2; i++)
         {
             if (i == highlight)
                 wattron(win, A_REVERSE);
-            mvwprintw(win, i + 1, 1, "%s", choices[i]);
+            mvwprintw(win, i + 3, 1, "%s", choices[i]);
             wattroff(win, A_REVERSE);
         }
         wrefresh(win);
@@ -61,13 +69,11 @@ int menu(void)
 int GameSettings(void)
 {
 
-    initscr();
+   
     cbreak();
     noecho();
-    start_color();
+    
 
-     init_pair(1, COLOR_BLUE, COLOR_BLACK); 
-  
     int height = 15;
     int width = 30;
     int starty = (LINES - height) / 2;
@@ -77,6 +83,8 @@ int GameSettings(void)
      wbkgd(win, COLOR_PAIR(1));
     box(win, 0, 0);
     keypad(win, TRUE); // allow arrow keys
+
+   
 
     char *choices[2] = {
         "New Game",
@@ -88,13 +96,19 @@ int GameSettings(void)
     {
         werase(win);
         box(win, 0, 0);
+
+          //gameoflife teksti
+        wattron(win, A_BOLD | A_UNDERLINE);      
+        mvwprintw(win, 1, 9, "Game of Life");    
+        wattroff(win, A_BOLD | A_UNDERLINE);
+
         for (int i = 0; i < 2; i++)
         {
 
 
             if (i == highlight)
                 wattron(win, A_REVERSE | COLOR_PAIR(1));
-            mvwprintw(win, i + 1, 1, "%s", choices[i]);
+            mvwprintw(win, i + 3, 1, "%s", choices[i]);
             wattroff(win, A_REVERSE);
         }
         wrefresh(win);
@@ -146,11 +160,17 @@ int NewGame()
     {
         werase(win);
         box(win, 0, 0);
+
+           //gameoflife teksti
+        wattron(win, A_BOLD | A_UNDERLINE);      
+        mvwprintw(win, 1, 9, "Game of Life");    
+        wattroff(win, A_BOLD | A_UNDERLINE);
+
         for (int i = 0; i < 4; i++)
         {
             if (i == highlight)
                 wattron(win, A_REVERSE);
-            mvwprintw(win, i + 1, 1, "%s", choices[i]);
+            mvwprintw(win, i + 3, 1, "%s", choices[i]);
             wattroff(win, A_REVERSE);
         }
         wrefresh(win);
@@ -205,6 +225,7 @@ Biome BiomeMenu(void) {
     while (1) {
         werase(win);
         box(win, 0, 0);
+
 
         for (int i = 0; i < 2; i++) {
             if (i == highlight) wattron(win, A_REVERSE);
@@ -384,6 +405,8 @@ ready fileMenu(void)
     }
 }
 
+
+//lataa tiedostosta valmiin gameoflifen
 int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols])
 {
       // Nollaa koko lauta ensin (tärkeää muureille)
@@ -392,7 +415,7 @@ int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols]
     FILE *file = fopen(filename, "r");
     if (file == NULL)
     {
-        // Ei löydy tiedostoa
+        
         return 0; 
     }
 
@@ -420,14 +443,53 @@ int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols]
             board[row][col].current = 0; // Varmistetaan tyhjä (vaikka memset teki jo)
             col++;
         }
-        else if (ch == '\n') // Rivinvaihto
+        else if (ch == '\n') 
         {
             row++;
             col = 1; // Palauta sarake muurin viereen
         }
-        // Kaikki muut merkit (kuten välilyönnit) ohitetaan
+    
     }
 
     fclose(file);
-    return 1; // 1 = onnistui
+    return 1; 
+}
+
+// Tallentaa pelilaudan nykytilan tiedostoon (Ending conditions)
+void savePattern(const char *filename, int rows, int cols, cell board[rows][cols])
+{
+    FILE *f = fopen(filename, "w");
+    if (f == NULL) return;
+
+    // Käydään läpi koko lauta ja tallennetaan se
+    for (int r = 0; r < rows; r++)
+    {
+        for (int c = 0; c < cols; c++)
+        {
+            // Jos solu on elossa (1 tai 2), tallenna '1'. Muuten '0'.
+            if (board[r][c].current > 0) 
+                fprintf(f, "1");
+            else 
+                fprintf(f, "0");
+        }
+        fprintf(f, "\n"); 
+    }
+    fclose(f);
+}
+
+
+ //Tallentaa pelin asetukset tiedostoon (Configuration).
+
+void saveConfig(const char *filename, BoardSize size, GameMode mode, Biome biome, int gens)
+{
+    FILE *f = fopen(filename, "w");
+    if (f == NULL) return;
+
+    fprintf(f, "ROWS=%d\n", size.rows);
+    fprintf(f, "COLS=%d\n", size.cols);
+    fprintf(f, "MODE=%d\n", mode);
+    fprintf(f, "BIOME=%d\n", biome);
+    fprintf(f, "ROUNDS=%d\n", gens);
+
+    fclose(f);
 }

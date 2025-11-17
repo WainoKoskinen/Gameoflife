@@ -40,13 +40,15 @@ typedef enum{
 } ready;
 
 
-/* menuu.c:ssä määritellyt funktiot */
+// menuu.c:ssä määritellyt funktiot 
 GameMode PopulationMenu(void);
 BoardSize Boardsize(void);
 Biome BiomeMenu(void);
 int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols]);
+void savePattern(const char *filename, int rows, int cols, cell board[rows][cols]);
+void saveConfig(const char *filename, BoardSize size, GameMode mode, Biome biome, int gens);
 
-/* gameoflife1.c:ssä määritellyt funktiot */
+// gameoflife1.c:ssä määritellyt funktiot 
 void start_game(BoardSize size, GameMode mode, Biome Biome, cell board[size.rows][size.cols]);
 int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);
 int HasLiveCells(int rows, int cols, cell board[rows][cols]);

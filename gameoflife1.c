@@ -178,7 +178,7 @@ for (int row = 1; row < size.rows -1; row++)
         napms(1000);  
     }
 
-    getch();
+
     
 }
 
