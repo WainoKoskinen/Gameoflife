@@ -3,7 +3,6 @@
 
 #include <ncurses.h>
 #include "Boardsize.h"
-
 #include <string.h>
 
 int menu(void)
@@ -68,8 +67,6 @@ int menu(void)
 
 int GameSettings(void)
 {
-
-   
     cbreak();
     noecho();
     
@@ -80,7 +77,7 @@ int GameSettings(void)
     int startx = (COLS - width) / 2;
 
     WINDOW *win = newwin(height, width, starty, startx);
-     wbkgd(win, COLOR_PAIR(1));
+    
     box(win, 0, 0);
     keypad(win, TRUE); // allow arrow keys
 
@@ -107,7 +104,7 @@ int GameSettings(void)
 
 
             if (i == highlight)
-                wattron(win, A_REVERSE | COLOR_PAIR(1));
+              {wattron(win, A_REVERSE);}
             mvwprintw(win, i + 3, 1, "%s", choices[i]);
             wattroff(win, A_REVERSE);
         }
@@ -265,10 +262,6 @@ GameMode PopulationMenu(void)
     cbreak();
     noecho();
 
-
-
-   
-
     WINDOW *win = newwin(5, 20, (LINES-15)/2, (COLS+30)/2);
     box(win, 0, 0);
     keypad(win, TRUE);
@@ -355,6 +348,10 @@ BoardSize Boardsize(void) {
     }
 }
 
+//alempana kaikki file jutut
+
+
+
 ready fileMenu(void)
 {
     
@@ -362,7 +359,7 @@ ready fileMenu(void)
   
     int c;
 
-   char *options[2] = { "Blinker", "Glider" };
+   char *options[3] = { "Blinker", "Glider", "SavedGame" };
 
     WINDOW *win = newwin(5, 20, (LINES-15)/2, (COLS+30)/2); //uuden ikkunan luonti
     box(win, 0, 0);
@@ -373,7 +370,7 @@ ready fileMenu(void)
         werase(win);
         box(win, 0, 0);
 
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < 3; i++) {
             if (i == highlight) wattron(win, A_REVERSE);
             mvwprintw(win, i+1, 1, "%s", options[i]);
             if (i == highlight) wattroff(win, A_REVERSE);
@@ -385,11 +382,11 @@ ready fileMenu(void)
         switch (c) {
             case KEY_UP:
                 highlight--;
-                if (highlight < 0) highlight = 1;
+                if (highlight < 0) highlight = 2;
                 break;
             case KEY_DOWN:
                 highlight++;
-                if (highlight > 1) highlight = 0;
+                if (highlight > 2) highlight = 0;
                 break;
             case 10: // Enter
                 
@@ -397,10 +394,9 @@ ready fileMenu(void)
                 touchwin(stdscr);
                 refresh();
                 
-                if (highlight == 0)
-                    return Blinker; //blinker
-                else
-                 return Glider; //glider
+             if (highlight == 0) return Blinker;
+                else if (highlight == 1) return Glider;
+                else return SavedGame; 
         }
     }
 }
@@ -409,46 +405,39 @@ ready fileMenu(void)
 //lataa tiedostosta valmiin gameoflifen
 int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols])
 {
-      // Nollaa koko lauta ensin (tärkeää muureille)
+    // 1. Nollaa lauta
     memset(board, 0, sizeof(cell) * rows * cols);
     
     FILE *file = fopen(filename, "r");
-    if (file == NULL)
-    {
-        
-        return 0; 
-    }
+    if (file == NULL) return 0; 
 
-   
-
-    int row = 1; // Aloitetaan riviltä 1 (muurin sisäpuoli)
-    int col = 1; // Aloitetaan sarakkeesta 1 (muurin sisäpuoli)
+    int row = 0; 
+    int col = 0; 
 
     char ch;
     while ((ch = fgetc(file)) != EOF)
     {
-        // Tarkistetaan, että pysytään laudan sisällä (ennen muuria)
-        if (row >= rows - 1 || col >= cols - 1) {
-            // Kuvio on liian iso, lopetetaan lataus
-            break; 
-        }
-
-        if (ch == '1')
-        {
-            board[row][col].current = 1; // Aseta normaali solu
-            col++;
-        }
-        else if (ch == '0' || ch == ' ')
-        {
-            board[row][col].current = 0; // Varmistetaan tyhjä (vaikka memset teki jo)
-            col++;
-        }
-        else if (ch == '\n') 
+        if (ch == '\r') continue;
+        if (ch == '\n') 
         {
             row++;
-            col = 1; // Palauta sarake muurin viereen
+            col = 0; 
+            continue;
         }
-    
+
+        if (row < rows && col < cols) 
+        {
+            if (ch == '1') {
+                board[row][col].current = 1; // Normaali (Sininen)
+            } 
+            else if (ch == '2') {            //  Nopea (Punainen)
+                board[row][col].current = 2; 
+            }
+            else if (ch == '0' || ch == ' ') {
+                board[row][col].current = 0;
+            }
+        }
+        col++;
     }
 
     fclose(file);
@@ -456,27 +445,23 @@ int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols]
 }
 
 // Tallentaa pelilaudan nykytilan tiedostoon (Ending conditions)
-void savePattern(const char *filename, int rows, int cols, cell board[rows][cols])
+int savePattern(const char *filename, int rows, int cols, cell board[rows][cols])
 {
     FILE *f = fopen(filename, "w");
-    if (f == NULL) return;
+    if (f == NULL) return 0;
 
-    // Käydään läpi koko lauta ja tallennetaan se
     for (int r = 0; r < rows; r++)
     {
         for (int c = 0; c < cols; c++)
         {
-            // Jos solu on elossa (1 tai 2), tallenna '1'. Muuten '0'.
-            if (board[r][c].current > 0) 
-                fprintf(f, "1");
-            else 
-                fprintf(f, "0");
+            
+            fprintf(f, "%d", board[r][c].current);
         }
         fprintf(f, "\n"); 
     }
     fclose(f);
+    return 1;
 }
-
 
  //Tallentaa pelin asetukset tiedostoon (Configuration).
 
@@ -492,4 +477,107 @@ void saveConfig(const char *filename, BoardSize size, GameMode mode, Biome biome
     fprintf(f, "ROUNDS=%d\n", gens);
 
     fclose(f);
+}
+
+// Kysyy kierrokset keskellä ruutua
+int askRounds(void) {
+    int rounds = 0;
+    char *msg = "How many rounds?";
+    
+    clear();
+    
+    int row = LINES / 2;
+    int col = (COLS - strlen(msg)) / 2;
+
+    mvprintw(row, col, "%s", msg);
+    move(row + 1, col); 
+    
+    echo();
+    scanw("%d", &rounds);
+    noecho();
+    
+    return rounds;
+}
+
+// Hoitaa pelin lopetuksen ja tallennuksen
+// menuu.c
+
+int HandleEndGame(int rows, int cols, cell board[rows][cols])
+{
+    clear();
+    char *msg1 = "Game Over!";
+    char *msg2 = "Press 's' to Save, 'm' for Menu, or 'q' to Quit.";
+    
+    mvprintw(LINES/2 - 1, (COLS - strlen(msg1))/2, "%s", msg1);
+    mvprintw(LINES/2 + 1, (COLS - strlen(msg2))/2, "%s", msg2);
+    
+    refresh();
+
+    int ch = getch();
+    
+    //jos painaa s//S
+    if (ch == 's' || ch == 'S')
+    {
+        // Siivotaan edelliset tekstit pois tieltä
+        move(LINES/2 + 1, 0); clrtoeol(); 
+        
+    
+        if (savePattern("last_game.txt", rows, cols, board) == 1) 
+        {
+            // Onnistui  Tallennetaan myös config
+            saveConfig("config.txt", selected_board, selected_mode, selected_biome, maxGenerations);
+            
+            char *msgSuccess = "Game saved successfully!";
+            mvprintw(LINES/2 + 1, (COLS - strlen(msgSuccess))/2, "%s", msgSuccess);
+        }
+        else 
+        {
+            // Epäonnistui  Näytetään virhe
+            char *msgErr = "ERROR: Could not save file! Check permissions.";
+            attron(A_BOLD); // Lihavoidaan virheteksti
+            mvprintw(LINES/2 + 1, (COLS - strlen(msgErr))/2, "%s", msgErr);
+            attroff(A_BOLD);
+        }
+
+        
+        char *msgNext = "Now press 'm' for Menu or 'q' to Quit.";
+        mvprintw(LINES/2 + 3, (COLS - strlen(msgNext))/2, "%s", msgNext);
+        
+        refresh();
+        
+        // Odotetaan seuraavaa valintaa
+        ch = getch(); 
+    }
+
+   //jos painaa m // M
+    if (ch == 'm' || ch == 'M') 
+    {
+        return 0; // Palaa Menuun
+    }
+    else 
+    {
+        return 1; // Lopeta ohjelma (Quit)
+    }
+}
+
+// Lukee pelin asetukset tiedostosta
+int loadConfig(const char *filename)
+{
+    FILE *f = fopen(filename, "r");
+    if (f == NULL) return 0;
+
+    char line[50];
+    int value;
+
+    while (fgets(line, sizeof(line), f)) {
+       
+        if (sscanf(line, "ROWS=%d", &value) == 1) selected_board.rows = value;
+        else if (sscanf(line, "COLS=%d", &value) == 1) selected_board.cols = value;
+        else if (sscanf(line, "MODE=%d", &value) == 1) selected_mode = (GameMode)value;
+        else if (sscanf(line, "BIOME=%d", &value) == 1) selected_biome = (Biome)value;
+       
+    }
+
+    fclose(f);
+    return 1;
 }

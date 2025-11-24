@@ -30,6 +30,16 @@ int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);
 
 
 //pääfunktio
+/**
+ * @brief Käynnistää Game of Life -pääsilmukan.
+ * * Tämä funktio hoitaa pelin piirtämisen, logiikan laskemisen ja
+ * kierrosten hallinnan.
+ * * @param size Pelilaudan koko (BoardSize struct).
+ * @param mode Pelimoodi (NORMAL_MODE, FAST_MODE, BOTH_MODE).
+ * @param biome Valittu biomi (BIOME_SNOW, BIOME_FOREST).
+ * @param board Osoitin pelilautataulukkoon.
+ * @return void
+ */
 void start_game(BoardSize size, GameMode mode, Biome biome, cell board[size.rows][size.cols])
 {
 
@@ -43,6 +53,7 @@ void start_game(BoardSize size, GameMode mode, Biome biome, cell board[size.rows
     else{ // Forest
     init_pair(2, COLOR_BLACK, COLOR_GREEN);} // tyhjä solu
 
+    
     
     int generation = 1;
 
@@ -130,7 +141,7 @@ for (int row = 1; row < size.rows -1; row++)
       }
  }
 
-
+        //laskenta silmukka
         // Kopioi futuresta current
         // Tämä silmukka käy läpi koko laudan (myös muurit) jotta muurit pysyvät nollana.
         for (int row = 0; row < size.rows; row++)
@@ -142,7 +153,7 @@ for (int row = 1; row < size.rows -1; row++)
         }
 
         clear();
-
+        //piirto silmukka
         // Piirretään pelilauta (riviltä 1 alkaen)
         for (int row = 0; row < size.rows; row++)
         {
@@ -189,8 +200,6 @@ for (int row = 1; row < size.rows -1; row++)
 // funktio, jolla katsotaan elävän solun naaurit
 int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int col) {
   // Reunasoluilla ei ole naapureita
-   
-
     int sum = 0; // laskee kaikkien elävien solujen määrän (1 tai 2)
     for (int i = -1; i <= 1; i++) {
         for (int j = -1; j <= 1; j++) {
@@ -215,7 +224,8 @@ int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int 
             if(i==0 && j==0) continue;
             int r = row+i, c = col+j;
             if(r>=0 && r<rows && c>=0 && c<cols){
-                if(board[r][c].current==2) sum++;
+                if(board[r][c].current==2)
+                 sum++;
             }
         }
     }

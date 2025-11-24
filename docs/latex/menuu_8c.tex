@@ -1,0 +1,243 @@
+\doxysection{menuu.\+c File Reference}
+\hypertarget{menuu_8c}{}\label{menuu_8c}\index{menuu.c@{menuu.c}}
+{\ttfamily \#include $<$ncurses.\+h$>$}\newline
+{\ttfamily \#include "{}Boardsize.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for menuu.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=253pt]{menuu_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{menuu_8c_a7f3db509b04b31b00f287fa6b8959fad}{menu}} (void)
+\item 
+int \mbox{\hyperlink{menuu_8c_a7da00863dda308fb78571713f3c178a3}{Game\+Settings}} (void)
+\item 
+int \mbox{\hyperlink{menuu_8c_ac3812ca435ffaa4f622dc7fb8af8bfa9}{New\+Game}} ()
+\item 
+\mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} \mbox{\hyperlink{menuu_8c_a0634b9a4034bcbc30b63d334f4bd35a8}{Biome\+Menu}} (void)
+\item 
+\mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} \mbox{\hyperlink{menuu_8c_a436c8774aba580fcdba20c5ffa93c324}{Population\+Menu}} (void)
+\item 
+\mbox{\hyperlink{structBoardSize}{Board\+Size}} \mbox{\hyperlink{menuu_8c_a590b239da75eea6270577d2283baadb8}{Boardsize}} (void)
+\item 
+\mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789a}{ready}} \mbox{\hyperlink{menuu_8c_ac8b09cfa59145b6f5f19256b32446d55}{file\+Menu}} (void)
+\item 
+int \mbox{\hyperlink{menuu_8c_acc3146d8775d747b196ca15da5bee2d7}{load\+Pattern}} (const char \texorpdfstring{$\ast$}{*}filename, int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
+\item 
+int \mbox{\hyperlink{menuu_8c_a49d6322065eff79dffb106e27272b184}{save\+Pattern}} (const char \texorpdfstring{$\ast$}{*}filename, int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
+\item 
+void \mbox{\hyperlink{menuu_8c_a14fe1e0c3a7f3b45ce2cc1a3707866bb}{save\+Config}} (const char \texorpdfstring{$\ast$}{*}filename, \mbox{\hyperlink{structBoardSize}{Board\+Size}} size, \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} mode, \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} biome, int gens)
+\item 
+int \mbox{\hyperlink{menuu_8c_a8de7e7b17cf867ab2665d47725e7cba0}{ask\+Rounds}} (void)
+\item 
+int \mbox{\hyperlink{menuu_8c_a2d1a9faf24d7ccfc52ccafe2e08befd3}{Handle\+End\+Game}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
+\item 
+int \mbox{\hyperlink{menuu_8c_aaa28cf5111739f1e3aee62f41572d346}{load\+Config}} (const char \texorpdfstring{$\ast$}{*}filename)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{menuu_8c_a8de7e7b17cf867ab2665d47725e7cba0}\label{menuu_8c_a8de7e7b17cf867ab2665d47725e7cba0} 
+\index{menuu.c@{menuu.c}!askRounds@{askRounds}}
+\index{askRounds@{askRounds}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{askRounds()}{askRounds()}}
+{\footnotesize\ttfamily int ask\+Rounds (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=227pt]{menuu_8c_a8de7e7b17cf867ab2665d47725e7cba0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_a0634b9a4034bcbc30b63d334f4bd35a8}\label{menuu_8c_a0634b9a4034bcbc30b63d334f4bd35a8} 
+\index{menuu.c@{menuu.c}!BiomeMenu@{BiomeMenu}}
+\index{BiomeMenu@{BiomeMenu}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{BiomeMenu()}{BiomeMenu()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} Biome\+Menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=336pt]{menuu_8c_a0634b9a4034bcbc30b63d334f4bd35a8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_a590b239da75eea6270577d2283baadb8}\label{menuu_8c_a590b239da75eea6270577d2283baadb8} 
+\index{menuu.c@{menuu.c}!Boardsize@{Boardsize}}
+\index{Boardsize@{Boardsize}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{Boardsize()}{Boardsize()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structBoardSize}{Board\+Size}} Boardsize (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=326pt]{menuu_8c_a590b239da75eea6270577d2283baadb8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_ac8b09cfa59145b6f5f19256b32446d55}\label{menuu_8c_ac8b09cfa59145b6f5f19256b32446d55} 
+\index{menuu.c@{menuu.c}!fileMenu@{fileMenu}}
+\index{fileMenu@{fileMenu}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{fileMenu()}{fileMenu()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789a}{ready}} file\+Menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=216pt]{menuu_8c_ac8b09cfa59145b6f5f19256b32446d55_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_a7da00863dda308fb78571713f3c178a3}\label{menuu_8c_a7da00863dda308fb78571713f3c178a3} 
+\index{menuu.c@{menuu.c}!GameSettings@{GameSettings}}
+\index{GameSettings@{GameSettings}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{GameSettings()}{GameSettings()}}
+{\footnotesize\ttfamily int Game\+Settings (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=243pt]{menuu_8c_a7da00863dda308fb78571713f3c178a3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_a2d1a9faf24d7ccfc52ccafe2e08befd3}\label{menuu_8c_a2d1a9faf24d7ccfc52ccafe2e08befd3} 
+\index{menuu.c@{menuu.c}!HandleEndGame@{HandleEndGame}}
+\index{HandleEndGame@{HandleEndGame}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{HandleEndGame()}{HandleEndGame()}}
+{\footnotesize\ttfamily int Handle\+End\+Game (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=288pt]{menuu_8c_a2d1a9faf24d7ccfc52ccafe2e08befd3_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=255pt]{menuu_8c_a2d1a9faf24d7ccfc52ccafe2e08befd3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_aaa28cf5111739f1e3aee62f41572d346}\label{menuu_8c_aaa28cf5111739f1e3aee62f41572d346} 
+\index{menuu.c@{menuu.c}!loadConfig@{loadConfig}}
+\index{loadConfig@{loadConfig}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{loadConfig()}{loadConfig()}}
+{\footnotesize\ttfamily int load\+Config (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=225pt]{menuu_8c_aaa28cf5111739f1e3aee62f41572d346_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_acc3146d8775d747b196ca15da5bee2d7}\label{menuu_8c_acc3146d8775d747b196ca15da5bee2d7} 
+\index{menuu.c@{menuu.c}!loadPattern@{loadPattern}}
+\index{loadPattern@{loadPattern}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{loadPattern()}{loadPattern()}}
+{\footnotesize\ttfamily int load\+Pattern (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=229pt]{menuu_8c_acc3146d8775d747b196ca15da5bee2d7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_a7f3db509b04b31b00f287fa6b8959fad}\label{menuu_8c_a7f3db509b04b31b00f287fa6b8959fad} 
+\index{menuu.c@{menuu.c}!menu@{menu}}
+\index{menu@{menu}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{menu()}{menu()}}
+{\footnotesize\ttfamily int menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=201pt]{menuu_8c_a7f3db509b04b31b00f287fa6b8959fad_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_ac3812ca435ffaa4f622dc7fb8af8bfa9}\label{menuu_8c_ac3812ca435ffaa4f622dc7fb8af8bfa9} 
+\index{menuu.c@{menuu.c}!NewGame@{NewGame}}
+\index{NewGame@{NewGame}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{NewGame()}{NewGame()}}
+{\footnotesize\ttfamily int New\+Game (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=279pt]{menuu_8c_ac3812ca435ffaa4f622dc7fb8af8bfa9_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=225pt]{menuu_8c_ac3812ca435ffaa4f622dc7fb8af8bfa9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_a436c8774aba580fcdba20c5ffa93c324}\label{menuu_8c_a436c8774aba580fcdba20c5ffa93c324} 
+\index{menuu.c@{menuu.c}!PopulationMenu@{PopulationMenu}}
+\index{PopulationMenu@{PopulationMenu}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{PopulationMenu()}{PopulationMenu()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} Population\+Menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{menuu_8c_a436c8774aba580fcdba20c5ffa93c324_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_a14fe1e0c3a7f3b45ce2cc1a3707866bb}\label{menuu_8c_a14fe1e0c3a7f3b45ce2cc1a3707866bb} 
+\index{menuu.c@{menuu.c}!saveConfig@{saveConfig}}
+\index{saveConfig@{saveConfig}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{saveConfig()}{saveConfig()}}
+{\footnotesize\ttfamily void save\+Config (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{\mbox{\hyperlink{structBoardSize}{Board\+Size}}}]{size,  }\item[{\mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}}}]{mode,  }\item[{\mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}}]{biome,  }\item[{int}]{gens }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{menuu_8c_a14fe1e0c3a7f3b45ce2cc1a3707866bb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{menuu_8c_a49d6322065eff79dffb106e27272b184}\label{menuu_8c_a49d6322065eff79dffb106e27272b184} 
+\index{menuu.c@{menuu.c}!savePattern@{savePattern}}
+\index{savePattern@{savePattern}!menuu.c@{menuu.c}}
+\doxysubsubsection{\texorpdfstring{savePattern()}{savePattern()}}
+{\footnotesize\ttfamily int save\+Pattern (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{menuu_8c_a49d6322065eff79dffb106e27272b184_icgraph}
+\end{center}
+\end{figure}

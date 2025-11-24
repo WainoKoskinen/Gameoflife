@@ -1,0 +1,75 @@
+\doxysection{Boardsize.\+h}
+\hypertarget{Boardsize_8h_source}{}\label{Boardsize_8h_source}\mbox{\hyperlink{Boardsize_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ BOARDSIZE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ BOARDSIZE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <ncurses.h>}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//vakio\ koot}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ SMALL\_BOARD\ (BoardSize)\{25,\ 16\}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ LARGE\_BOARD\ (BoardSize)\{40,\ 45\}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{comment}{//tyyppimäärittelyt\ struct}}
+\DoxyCodeLine{00011\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}\{}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structBoardSize_a11583d9ecee7be28f80efee11fddcf8d}{rows}};}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structBoardSize_afb2580ad768a186b5829f208b04a82c8}{cols}};}
+\DoxyCodeLine{00014\ \ \ \ \ \}\ \mbox{\hyperlink{structBoardSize}{BoardSize}};}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structcell_a6fd47c7d818ad8f4dc0ea505a21217e2}{current}};}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structcell_a59fb23151cdb8ffae9d9dffcad30fc21}{future}};}
+\DoxyCodeLine{00020\ \}\ \mbox{\hyperlink{structcell}{cell}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{comment}{//tyyppimäärittelyt\ enum}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//enumin\ avulla\ pystyy\ käyttämään\ nimiä\ eikä\ numeroita,\ jonka\ takia\ selkeempäö}}
+\DoxyCodeLine{00025\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00026\ \ \ \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea83feb61d42f8db9f494019fcea2c0148}{NORMAL\_MODE}}\ =\ 1,}
+\DoxyCodeLine{00027\ \ \ \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea2f30c794294ff2100f9de4335a50d37d}{FAST\_MODE}}=\ 2,}
+\DoxyCodeLine{00028\ \ \ \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea40ffac244c5b99e481c086ba2afb8785}{BOTH\_MODE}}\ =\ 3}
+\DoxyCodeLine{00029\ \}\ \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{GameMode}};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5ba2b3ba0b6cd361619663ee1eb78988c87}{BIOME\_SNOW}}\ =\ 0,}
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5ba36a45683f33f0fbbc6867c6a54b11ac1}{BIOME\_FOREST}}\ =\ 1}
+\DoxyCodeLine{00034\ \}\ \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\{}
+\DoxyCodeLine{00038\ \ \ \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789aa217954c024e9ed07b80cb6f90aa3f79f}{Blinker}}\ =\ 1,}
+\DoxyCodeLine{00039\ \ \ \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789aac60d3e510d5f733a02397fcd875397ac}{Glider}}\ =\ 2,}
+\DoxyCodeLine{00040\ \ \ \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789aab713de17a7b9379395039142ee458bc4}{SavedGame}}\ =3}
+\DoxyCodeLine{00041\ \}\ \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789a}{ready}};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ menuu.c:ssä\ määritellyt\ funktiot\ }}
+\DoxyCodeLine{00045\ \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{GameMode}}\ \mbox{\hyperlink{Boardsize_8h_a436c8774aba580fcdba20c5ffa93c324}{PopulationMenu}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00046\ \mbox{\hyperlink{structBoardSize}{BoardSize}}\ \mbox{\hyperlink{Boardsize_8h_a590b239da75eea6270577d2283baadb8}{Boardsize}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00047\ \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}\ \mbox{\hyperlink{Boardsize_8h_a0634b9a4034bcbc30b63d334f4bd35a8}{BiomeMenu}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_acc3146d8775d747b196ca15da5bee2d7}{loadPattern}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename,\ \textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ cols,\ \mbox{\hyperlink{structcell}{cell}}\ board[rows][cols]);}
+\DoxyCodeLine{00049\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_a49d6322065eff79dffb106e27272b184}{savePattern}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename,\ \textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ cols,\ \mbox{\hyperlink{structcell}{cell}}\ board[rows][cols]);}
+\DoxyCodeLine{00050\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{Boardsize_8h_a14fe1e0c3a7f3b45ce2cc1a3707866bb}{saveConfig}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename,\ \mbox{\hyperlink{structBoardSize}{BoardSize}}\ size,\ \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{GameMode}}\ mode,\ \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}\ biome,\ \textcolor{keywordtype}{int}\ gens);}
+\DoxyCodeLine{00051\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_a8de7e7b17cf867ab2665d47725e7cba0}{askRounds}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00052\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_a2d1a9faf24d7ccfc52ccafe2e08befd3}{HandleEndGame}}(\textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ cols,\ \mbox{\hyperlink{structcell}{cell}}\ board[rows][cols]);}
+\DoxyCodeLine{00053\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_aaa28cf5111739f1e3aee62f41572d346}{loadConfig}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename);}
+\DoxyCodeLine{00054\ \textcolor{comment}{//\ gameoflife1.c:ssä\ määritellyt\ funktiot\ }}
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{Boardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e}{start\_game}}(\mbox{\hyperlink{structBoardSize}{BoardSize}}\ size,\ \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{GameMode}}\ mode,\ \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}\ \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}},\ \mbox{\hyperlink{structcell}{cell}}\ board[size.\mbox{\hyperlink{structBoardSize_a11583d9ecee7be28f80efee11fddcf8d}{rows}}][size.\mbox{\hyperlink{structBoardSize_afb2580ad768a186b5829f208b04a82c8}{cols}}]);}
+\DoxyCodeLine{00056\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_ac01247a823e6a95efeb2ffad22c66f3f}{HasFastLiveCells}}(\textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ cols,\ \mbox{\hyperlink{structcell}{cell}}\ board[rows][cols]);}
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_a29a278ea70fd083f6091d9ae8b1b5ff4}{HasLiveCells}}(\textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ cols,\ \mbox{\hyperlink{structcell}{cell}}\ board[rows][cols]);}
+\DoxyCodeLine{00058\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_a390a322389cc3584fade311f1ed0bca2}{CountLiveNeighbors}}(\textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ cols,\ \mbox{\hyperlink{structcell}{cell}}\ board[rows][cols],\ \textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);}
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_ac8f3e5dc7e159c60e7f94424a90d2a42}{CountFastNeighbors}}(\textcolor{keywordtype}{int}\ rows,\ \textcolor{keywordtype}{int}\ cols,\ \mbox{\hyperlink{structcell}{cell}}\ board[rows][cols],\ \textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{comment}{//extern\ globaalit\ muuttujat}}
+\DoxyCodeLine{00062\ \textcolor{comment}{//\ "{}extern"{}\ sana\ kertoo\ kaikille\ muille\ tiedostoille,\ että\ "{}nämä\ muuttujat}}
+\DoxyCodeLine{00063\ \textcolor{comment}{//\ ovat\ olemassa,\ voitte\ käyttää\ niitä."{}}}
+\DoxyCodeLine{00064\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{Boardsize_8h_ad160f9e19ae255ecd57b10d823217c39}{maxGenerations}};}
+\DoxyCodeLine{00065\ \textcolor{keyword}{extern}\ \mbox{\hyperlink{structBoardSize}{BoardSize}}\ \mbox{\hyperlink{Boardsize_8h_a423d2fcb7d15e1d7dd0bc8ea8f70c924}{selected\_board}};}
+\DoxyCodeLine{00066\ \textcolor{keyword}{extern}\ \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{GameMode}}\ \mbox{\hyperlink{Boardsize_8h_a08d93941b2a43f7e10c4c58d607e0e6f}{selected\_mode}};}
+\DoxyCodeLine{00067\ \textcolor{keyword}{extern}\ \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}\ \mbox{\hyperlink{Boardsize_8h_a41c586d4a31bb88ee0aa394d288a5684}{selected\_biome}};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00070\ }
+
+\end{DoxyCode}

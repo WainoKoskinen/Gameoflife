@@ -36,7 +36,8 @@ typedef enum {
 
 typedef enum{
   Blinker = 1,
-  Glider = 2
+  Glider = 2,
+  SavedGame =3
 } ready;
 
 
@@ -45,9 +46,11 @@ GameMode PopulationMenu(void);
 BoardSize Boardsize(void);
 Biome BiomeMenu(void);
 int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols]);
-void savePattern(const char *filename, int rows, int cols, cell board[rows][cols]);
+int savePattern(const char *filename, int rows, int cols, cell board[rows][cols]);
 void saveConfig(const char *filename, BoardSize size, GameMode mode, Biome biome, int gens);
-
+int askRounds(void);
+int HandleEndGame(int rows, int cols, cell board[rows][cols]);
+int loadConfig(const char *filename);
 // gameoflife1.c:ssä määritellyt funktiot 
 void start_game(BoardSize size, GameMode mode, Biome Biome, cell board[size.rows][size.cols]);
 int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);

@@ -1,0 +1,9 @@
+<map id="NewGame" name="NewGame">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,96,80"/>
+<area shape="rect" id="Node000002" href="$menuu_8c.html#a0634b9a4034bcbc30b63d334f4bd35a8" title=" " alt="" coords="157,5,257,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,52,152,32,154,37,92,57"/>
+<area shape="rect" id="Node000003" href="$menuu_8c.html#a590b239da75eea6270577d2283baadb8" title=" " alt="" coords="164,55,251,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="96,65,150,65,150,70,96,70"/>
+<area shape="rect" id="Node000004" href="$menuu_8c.html#a436c8774aba580fcdba20c5ffa93c324" title=" " alt="" coords="144,104,271,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="92,77,154,97,152,102,91,83"/>
+</map>
