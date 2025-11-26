@@ -74,6 +74,9 @@ $(function() {
   <div class="headertitle"><div class="title">gameoflife1.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Sisältää pelin pääsilmukan ja logiikan säännöt.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;ncurses.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="Boardsize_8h_source.html">Boardsize.h</a>&quot;</code><br />
@@ -83,12 +86,12 @@ Include dependency graph for gameoflife1.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="gameoflife1_8c__incl.png" border="0" usemap="#agameoflife1_8c" alt=""/></div>
 <map name="agameoflife1_8c" id="agameoflife1_8c">
-<area shape="rect" title=" " alt="" coords="97,5,207,31"/>
+<area shape="rect" title="Sisältää pelin pääsilmukan ja logiikan säännöt." alt="" coords="97,5,207,31"/>
 <area shape="rect" title=" " alt="" coords="5,79,72,104"/>
 <area shape="poly" title=" " alt="" coords="135,33,70,74,67,69,132,28"/>
 <area shape="rect" title=" " alt="" coords="110,152,194,177"/>
 <area shape="poly" title=" " alt="" coords="150,32,137,79,138,110,145,138,140,140,133,110,132,78,145,30"/>
-<area shape="rect" href="Boardsize_8h.html" title=" " alt="" coords="147,79,245,104"/>
+<area shape="rect" href="Boardsize_8h.html" title="Pelin vakiot, tietotyypit ja funktioiden esittelyt." alt="" coords="147,79,245,104"/>
 <area shape="poly" title=" " alt="" coords="162,30,184,66,179,68,157,32"/>
 <area shape="rect" title=" " alt="" coords="270,79,341,104"/>
 <area shape="poly" title=" " alt="" coords="178,28,269,70,267,75,176,33"/>
@@ -99,18 +102,32 @@ Include dependency graph for gameoflife1.c:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ac8f3e5dc7e159c60e7f94424a90d2a42" id="r_ac8f3e5dc7e159c60e7f94424a90d2a42"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42">CountFastNeighbors</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols], int row, int col)</td></tr>
+<tr class="memdesc:ac8f3e5dc7e159c60e7f94424a90d2a42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Laskee "nopeiden" (tyyppi 2) naapureiden määrän.  <br /></td></tr>
 <tr class="separator:ac8f3e5dc7e159c60e7f94424a90d2a42"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a390a322389cc3584fade311f1ed0bca2" id="r_a390a322389cc3584fade311f1ed0bca2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gameoflife1_8c.html#a390a322389cc3584fade311f1ed0bca2">CountLiveNeighbors</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols], int row, int col)</td></tr>
+<tr class="memdesc:a390a322389cc3584fade311f1ed0bca2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Laskee "normaalien" (tyyppi 1) naapureiden määrän.  <br /></td></tr>
 <tr class="separator:a390a322389cc3584fade311f1ed0bca2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a29a278ea70fd083f6091d9ae8b1b5ff4" id="r_a29a278ea70fd083f6091d9ae8b1b5ff4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gameoflife1_8c.html#a29a278ea70fd083f6091d9ae8b1b5ff4">HasLiveCells</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols])</td></tr>
+<tr class="memdesc:a29a278ea70fd083f6091d9ae8b1b5ff4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tarkistaa onko laudalla yhtään normaalia elävää solua.  <br /></td></tr>
 <tr class="separator:a29a278ea70fd083f6091d9ae8b1b5ff4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac01247a823e6a95efeb2ffad22c66f3f" id="r_ac01247a823e6a95efeb2ffad22c66f3f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gameoflife1_8c.html#ac01247a823e6a95efeb2ffad22c66f3f">HasFastLiveCells</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols])</td></tr>
+<tr class="memdesc:ac01247a823e6a95efeb2ffad22c66f3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tarkistaa onko laudalla yhtään nopeaa elävää solua.  <br /></td></tr>
 <tr class="separator:ac01247a823e6a95efeb2ffad22c66f3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:addc0125675ca44ed1f99eb41bd021407" id="r_addc0125675ca44ed1f99eb41bd021407"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407">start_game</a> (<a class="el" href="structBoardSize.html">BoardSize</a> size, <a class="el" href="Boardsize_8h.html#aaf5ef5a17b53e9997c837b07015589de">GameMode</a> mode, <a class="el" href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5b">Biome</a> biome, <a class="el" href="structcell.html">cell</a> board[size.rows][size.cols])</td></tr>
-<tr class="memdesc:addc0125675ca44ed1f99eb41bd021407"><td class="mdescLeft">&#160;</td><td class="mdescRight">Käynnistää Game of Life -pääsilmukan.  <br /></td></tr>
+<tr class="memdesc:addc0125675ca44ed1f99eb41bd021407"><td class="mdescLeft">&#160;</td><td class="mdescRight">Käynnistää pelin pääsilmukan.  <br /></td></tr>
 <tr class="separator:addc0125675ca44ed1f99eb41bd021407"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Sisältää pelin pääsilmukan ja logiikan säännöt. </p>
+<p>file: <a class="el" href="gameoflife1_8c.html" title="Sisältää pelin pääsilmukan ja logiikan säännöt.">gameoflife1.c</a> author: e2402230 date: 21.09.2025 version: 1.0</p>
+<p>Game of Lifen säännöt tässä toteutuksessa:</p><ul>
+<li>Solu kuolee yksinäisyyteen (0-1 naapuria).</li>
+<li>Solu kuolee ylikansoitukseen (4+ naapuria).</li>
+<li>Solu selviää 2-3 naapurilla.</li>
+<li>Uusi solu syntyy 3 naapurilla.</li>
+<li>Eri biomit ja moodit muuttavat näitä rajoja hieman. </li>
+</ul>
+</div><h2 class="groupheader">Function Documentation</h2>
 <a id="ac8f3e5dc7e159c60e7f94424a90d2a42" name="ac8f3e5dc7e159c60e7f94424a90d2a42"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac8f3e5dc7e159c60e7f94424a90d2a42">&#9670;&#160;</a></span>CountFastNeighbors()</h2>
 
@@ -154,16 +171,29 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>file: <a class="el" href="gameoflife1_8c.html">gameoflife1.c</a> author: e2402230 date: 21.09.2025 version: 1.0</p>
-<p>brief: Game of lifen säännöt Each cell with one or no neighbours' dies, as if by loneliness. Each cell with four or more neighbours dies, as if by overpopulation. Each cell with two or three neighbours survives. Each cell with three neighbours becomes populated.</p>
-<p>This software is released under the GPL License. </p>
+
+<p>Laskee "nopeiden" (tyyppi 2) naapureiden määrän. </p>
+<ul>
+<li><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rows</td><td>Laudan rivit. </td></tr>
+    <tr><td class="paramname">cols</td><td>Laudan sarakkeet. </td></tr>
+    <tr><td class="paramname">board</td><td>Pelilauta. </td></tr>
+    <tr><td class="paramname">row</td><td>Solun rivi. </td></tr>
+    <tr><td class="paramname">col</td><td>Solun sarake. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int Naapureiden määrä (0-8). </dd></dl>
+</li>
+</ul>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="gameoflife1_8c_ac8f3e5dc7e159c60e7f94424a90d2a42_icgraph.png" border="0" usemap="#agameoflife1_8c_ac8f3e5dc7e159c60e7f94424a90d2a42_icgraph" alt=""/></div>
 <map name="agameoflife1_8c_ac8f3e5dc7e159c60e7f94424a90d2a42_icgraph" id="agameoflife1_8c_ac8f3e5dc7e159c60e7f94424a90d2a42_icgraph">
-<area shape="rect" title=" " alt="" coords="252,5,404,31"/>
-<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Laskee &quot;nopeiden&quot; (tyyppi 2) naapureiden määrän." alt="" coords="252,5,404,31"/>
+<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="poly" title=" " alt="" coords="238,21,204,21,204,15,238,15"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
@@ -215,13 +245,29 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Laskee "normaalien" (tyyppi 1) naapureiden määrän. </p>
+<ul>
+<li><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rows</td><td>Laudan rivit. </td></tr>
+    <tr><td class="paramname">cols</td><td>Laudan sarakkeet. </td></tr>
+    <tr><td class="paramname">board</td><td>Pelilauta. </td></tr>
+    <tr><td class="paramname">row</td><td>Solun rivi. </td></tr>
+    <tr><td class="paramname">col</td><td>Solun sarake. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int Naapureiden määrä (0-8). </dd></dl>
+</li>
+</ul>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="gameoflife1_8c_a390a322389cc3584fade311f1ed0bca2_icgraph.png" border="0" usemap="#agameoflife1_8c_a390a322389cc3584fade311f1ed0bca2_icgraph" alt=""/></div>
 <map name="agameoflife1_8c_a390a322389cc3584fade311f1ed0bca2_icgraph" id="agameoflife1_8c_a390a322389cc3584fade311f1ed0bca2_icgraph">
-<area shape="rect" title=" " alt="" coords="252,5,405,31"/>
-<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Laskee &quot;normaalien&quot; (tyyppi 1) naapureiden määrän." alt="" coords="252,5,405,31"/>
+<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="poly" title=" " alt="" coords="238,21,204,21,204,15,238,15"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
@@ -261,13 +307,16 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Tarkistaa onko laudalla yhtään nopeaa elävää solua. </p>
+<dl class="section return"><dt>Returns</dt><dd>1 jos on, 0 jos ei. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="gameoflife1_8c_ac01247a823e6a95efeb2ffad22c66f3f_icgraph.png" border="0" usemap="#agameoflife1_8c_ac01247a823e6a95efeb2ffad22c66f3f_icgraph" alt=""/></div>
 <map name="agameoflife1_8c_ac01247a823e6a95efeb2ffad22c66f3f_icgraph" id="agameoflife1_8c_ac01247a823e6a95efeb2ffad22c66f3f_icgraph">
-<area shape="rect" title=" " alt="" coords="252,5,384,31"/>
-<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Tarkistaa onko laudalla yhtään nopeaa elävää solua." alt="" coords="252,5,384,31"/>
+<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="poly" title=" " alt="" coords="238,21,204,21,204,15,238,15"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
@@ -307,13 +356,16 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Tarkistaa onko laudalla yhtään normaalia elävää solua. </p>
+<dl class="section return"><dt>Returns</dt><dd>1 jos on, 0 jos ei. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="gameoflife1_8c_a29a278ea70fd083f6091d9ae8b1b5ff4_icgraph.png" border="0" usemap="#agameoflife1_8c_a29a278ea70fd083f6091d9ae8b1b5ff4_icgraph" alt=""/></div>
 <map name="agameoflife1_8c_a29a278ea70fd083f6091d9ae8b1b5ff4_icgraph" id="agameoflife1_8c_a29a278ea70fd083f6091d9ae8b1b5ff4_icgraph">
-<area shape="rect" title=" " alt="" coords="252,5,359,31"/>
-<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Tarkistaa onko laudalla yhtään normaalia elävää solua." alt="" coords="252,5,359,31"/>
+<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="poly" title=" " alt="" coords="238,21,204,21,204,15,238,15"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
@@ -360,19 +412,18 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Käynnistää Game of Life -pääsilmukan. </p>
+<p>Käynnistää pelin pääsilmukan. </p>
 <ul>
-<li>Tämä funktio hoitaa pelin piirtämisen, logiikan laskemisen ja kierrosten hallinnan.</li>
+<li>Hoitaa piirtämisen ncurses-kirjastolla, laskee sukupolvet ja hallitsee pelin nopeutta. Sisältää tarkistuksen ikkunan koolle.</li>
 <li><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>Pelilaudan koko (<a class="el" href="structBoardSize.html">BoardSize</a> struct). </td></tr>
-    <tr><td class="paramname">mode</td><td>Pelimoodi (NORMAL_MODE, FAST_MODE, BOTH_MODE). </td></tr>
-    <tr><td class="paramname">biome</td><td>Valittu biomi (BIOME_SNOW, BIOME_FOREST). </td></tr>
+    <tr><td class="paramname">size</td><td>Pelilaudan koko (rivit ja sarakkeet). </td></tr>
+    <tr><td class="paramname">mode</td><td>Pelimoodi (NORMAL, FAST, BOTH). </td></tr>
+    <tr><td class="paramname">biome</td><td>Valittu biomi (SNOW, FOREST). </td></tr>
     <tr><td class="paramname">board</td><td>Osoitin pelilautataulukkoon. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>void </dd></dl>
 </li>
 </ul>
 <div class="dynheader">
@@ -380,14 +431,14 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="gameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_cgraph.png" border="0" usemap="#agameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_cgraph" alt=""/></div>
 <map name="agameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_cgraph" id="agameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_cgraph">
-<area shape="rect" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="5,80,101,105"/>
-<area shape="rect" href="gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42" title=" " alt="" coords="150,5,302,31"/>
+<area shape="rect" title="Käynnistää pelin pääsilmukan." alt="" coords="5,80,101,105"/>
+<area shape="rect" href="gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42" title="Laskee &quot;nopeiden&quot; (tyyppi 2) naapureiden määrän." alt="" coords="150,5,302,31"/>
 <area shape="poly" title=" " alt="" coords="75,77,148,40,166,33,168,38,150,44,77,82"/>
-<area shape="rect" href="gameoflife1_8c.html#a390a322389cc3584fade311f1ed0bca2" title=" " alt="" coords="149,55,303,80"/>
+<area shape="rect" href="gameoflife1_8c.html#a390a322389cc3584fade311f1ed0bca2" title="Laskee &quot;normaalien&quot; (tyyppi 1) naapureiden määrän." alt="" coords="149,55,303,80"/>
 <area shape="poly" title=" " alt="" coords="101,83,135,78,136,83,102,88"/>
-<area shape="rect" href="gameoflife1_8c.html#ac01247a823e6a95efeb2ffad22c66f3f" title=" " alt="" coords="160,104,292,129"/>
+<area shape="rect" href="gameoflife1_8c.html#ac01247a823e6a95efeb2ffad22c66f3f" title="Tarkistaa onko laudalla yhtään nopeaa elävää solua." alt="" coords="160,104,292,129"/>
 <area shape="poly" title=" " alt="" coords="102,97,147,103,146,108,101,102"/>
-<area shape="rect" href="gameoflife1_8c.html#a29a278ea70fd083f6091d9ae8b1b5ff4" title=" " alt="" coords="173,153,279,179"/>
+<area shape="rect" href="gameoflife1_8c.html#a29a278ea70fd083f6091d9ae8b1b5ff4" title="Tarkistaa onko laudalla yhtään normaalia elävää solua." alt="" coords="173,153,279,179"/>
 <area shape="poly" title=" " alt="" coords="79,103,150,138,171,146,169,151,148,143,76,108"/>
 </map>
 </div>
@@ -396,7 +447,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="gameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_icgraph.png" border="0" usemap="#agameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_icgraph" alt=""/></div>
 <map name="agameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_icgraph" id="agameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_icgraph">
-<area shape="rect" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>

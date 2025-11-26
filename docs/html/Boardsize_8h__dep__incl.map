@@ -1,6 +1,6 @@
 <map id="Boardsize.h" name="Boardsize.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="125,5,223,31"/>
-<area shape="rect" id="Node000002" href="$gameoflife1_8c.html" title=" " alt="" coords="5,79,116,104"/>
+<area shape="rect" id="Node000001" title="Pelin vakiot, tietotyypit ja funktioiden esittelyt." alt="" coords="125,5,223,31"/>
+<area shape="rect" id="Node000002" href="$gameoflife1_8c.html" title="Sisältää pelin pääsilmukan ja logiikan säännöt." alt="" coords="5,79,116,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,40,81,81,78,76,142,36"/>
 <area shape="rect" id="Node000003" href="$main_8c.html" title=" " alt="" coords="141,79,207,104"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,44,177,79,171,79,171,44"/>

@@ -1,5 +1,10 @@
 \doxysection{Boardsize.\+h File Reference}
 \hypertarget{Boardsize_8h}{}\label{Boardsize_8h}\index{Boardsize.h@{Boardsize.h}}
+
+
+Pelin vakiot, tietotyypit ja funktioiden esittelyt.  
+
+
 {\ttfamily \#include $<$ncurses.\+h$>$}\newline
 Include dependency graph for Boardsize.\+h\+:
 \nopagebreak
@@ -21,9 +26,9 @@ This graph shows which files directly or indirectly include this file\+:
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structBoardSize}{Board\+Size}}
-\item 
+\begin{DoxyCompactList}\small\item\em Määrittelee pelilaudan koon. \end{DoxyCompactList}\item 
 struct \mbox{\hyperlink{structcell}{cell}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Yksittäisen solun tila. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
@@ -38,16 +43,16 @@ enum \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode
 , \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea2f30c794294ff2100f9de4335a50d37d}{FAST\+\_\+\+MODE}} = 2
 , \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea40ffac244c5b99e481c086ba2afb8785}{BOTH\+\_\+\+MODE}} = 3
  \}
-\item 
+\begin{DoxyCompactList}\small\item\em Pelimoodit, jotka määrittävät syntymissäännöt. \end{DoxyCompactList}\item 
 enum \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} \{ \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5ba2b3ba0b6cd361619663ee1eb78988c87}{BIOME\+\_\+\+SNOW}} = 0
 , \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5ba36a45683f33f0fbbc6867c6a54b11ac1}{BIOME\+\_\+\+FOREST}} = 1
  \}
-\item 
+\begin{DoxyCompactList}\small\item\em Biomit, jotka vaikuttavat selviytymissääntöihin. \end{DoxyCompactList}\item 
 enum \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789a}{ready}} \{ \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789aa217954c024e9ed07b80cb6f90aa3f79f}{Blinker}} = 1
 , \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789aac60d3e510d5f733a02397fcd875397ac}{Glider}} = 2
 , \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789aab713de17a7b9379395039142ee458bc4}{Saved\+Game}} =3
  \}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Valmiit kuviot tiedostovalikkoa varten. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -57,28 +62,28 @@ enum \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789a}{ready}} \{
 \item 
 \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} \mbox{\hyperlink{Boardsize_8h_a0634b9a4034bcbc30b63d334f4bd35a8}{Biome\+Menu}} (void)
 \item 
+int \mbox{\hyperlink{Boardsize_8h_a8de7e7b17cf867ab2665d47725e7cba0}{ask\+Rounds}} (void)
+\item 
 int \mbox{\hyperlink{Boardsize_8h_acc3146d8775d747b196ca15da5bee2d7}{load\+Pattern}} (const char \texorpdfstring{$\ast$}{*}filename, int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
 \item 
 int \mbox{\hyperlink{Boardsize_8h_a49d6322065eff79dffb106e27272b184}{save\+Pattern}} (const char \texorpdfstring{$\ast$}{*}filename, int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
 \item 
 void \mbox{\hyperlink{Boardsize_8h_a14fe1e0c3a7f3b45ce2cc1a3707866bb}{save\+Config}} (const char \texorpdfstring{$\ast$}{*}filename, \mbox{\hyperlink{structBoardSize}{Board\+Size}} size, \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} mode, \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} biome, int gens)
 \item 
-int \mbox{\hyperlink{Boardsize_8h_a8de7e7b17cf867ab2665d47725e7cba0}{ask\+Rounds}} (void)
+int \mbox{\hyperlink{Boardsize_8h_aaa28cf5111739f1e3aee62f41572d346}{load\+Config}} (const char \texorpdfstring{$\ast$}{*}filename)
 \item 
 int \mbox{\hyperlink{Boardsize_8h_a2d1a9faf24d7ccfc52ccafe2e08befd3}{Handle\+End\+Game}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
 \item 
-int \mbox{\hyperlink{Boardsize_8h_aaa28cf5111739f1e3aee62f41572d346}{load\+Config}} (const char \texorpdfstring{$\ast$}{*}filename)
-\item 
 void \mbox{\hyperlink{Boardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e}{start\+\_\+game}} (\mbox{\hyperlink{structBoardSize}{Board\+Size}} size, \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} mode, \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}size.\+rows\mbox{]}\mbox{[}size.\+cols\mbox{]})
-\begin{DoxyCompactList}\small\item\em Käynnistää Game of Life -\/pääsilmukan. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Käynnistää pelin pääsilmukan. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_ac01247a823e6a95efeb2ffad22c66f3f}{Has\+Fast\+Live\+Cells}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
-\item 
+\begin{DoxyCompactList}\small\item\em Tarkistaa onko laudalla yhtään nopeaa elävää solua. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_a29a278ea70fd083f6091d9ae8b1b5ff4}{Has\+Live\+Cells}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
-\item 
+\begin{DoxyCompactList}\small\item\em Tarkistaa onko laudalla yhtään normaalia elävää solua. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_a390a322389cc3584fade311f1ed0bca2}{Count\+Live\+Neighbors}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]}, int row, int col)
-\item 
+\begin{DoxyCompactList}\small\item\em Laskee "{}normaalien"{} (tyyppi 1) naapureiden määrän. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_ac8f3e5dc7e159c60e7f94424a90d2a42}{Count\+Fast\+Neighbors}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]}, int row, int col)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Laskee "{}nopeiden"{} (tyyppi 2) naapureiden määrän. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Variables}
 \begin{DoxyCompactItemize}
 \item 
@@ -90,6 +95,14 @@ int \mbox{\hyperlink{Boardsize_8h_ad160f9e19ae255ecd57b10d823217c39}{max\+Genera
 \item 
 \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} \mbox{\hyperlink{Boardsize_8h_a41c586d4a31bb88ee0aa394d288a5684}{selected\+\_\+biome}}
 \end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Pelin vakiot, tietotyypit ja funktioiden esittelyt. 
+
+\begin{DoxyAuthor}{Author}
+e2402230 
+\end{DoxyAuthor}
 
 
 \doxysubsection{Macro Definition Documentation}
@@ -114,13 +127,17 @@ int \mbox{\hyperlink{Boardsize_8h_ad160f9e19ae255ecd57b10d823217c39}{max\+Genera
 \doxysubsubsection{\texorpdfstring{Biome}{Biome}}
 {\footnotesize\ttfamily enum \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}}
 
+
+
+Biomit, jotka vaikuttavat selviytymissääntöihin. 
+
 \begin{DoxyEnumFields}{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{BIOME\_SNOW@{BIOME\_SNOW}!Boardsize.h@{Boardsize.h}}\index{Boardsize.h@{Boardsize.h}!BIOME\_SNOW@{BIOME\_SNOW}}}\Hypertarget{Boardsize_8h_addc943e48d3e353239a2d443df95bd5ba2b3ba0b6cd361619663ee1eb78988c87}\label{Boardsize_8h_addc943e48d3e353239a2d443df95bd5ba2b3ba0b6cd361619663ee1eb78988c87} 
-BIOME\+\_\+\+SNOW&\\
+BIOME\+\_\+\+SNOW&Lumi-\/biomi\+: tiukemmat selviytymissäännöt \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{BIOME\_FOREST@{BIOME\_FOREST}!Boardsize.h@{Boardsize.h}}\index{Boardsize.h@{Boardsize.h}!BIOME\_FOREST@{BIOME\_FOREST}}}\Hypertarget{Boardsize_8h_addc943e48d3e353239a2d443df95bd5ba36a45683f33f0fbbc6867c6a54b11ac1}\label{Boardsize_8h_addc943e48d3e353239a2d443df95bd5ba36a45683f33f0fbbc6867c6a54b11ac1} 
-BIOME\+\_\+\+FOREST&\\
+BIOME\+\_\+\+FOREST&Metsä-\/biomi\+: löysemmät säännöt \\
 \hline
 
 \end{DoxyEnumFields}
@@ -130,17 +147,21 @@ BIOME\+\_\+\+FOREST&\\
 \doxysubsubsection{\texorpdfstring{GameMode}{GameMode}}
 {\footnotesize\ttfamily enum \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}}}
 
+
+
+Pelimoodit, jotka määrittävät syntymissäännöt. 
+
 \begin{DoxyEnumFields}{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{NORMAL\_MODE@{NORMAL\_MODE}!Boardsize.h@{Boardsize.h}}\index{Boardsize.h@{Boardsize.h}!NORMAL\_MODE@{NORMAL\_MODE}}}\Hypertarget{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea83feb61d42f8db9f494019fcea2c0148}\label{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea83feb61d42f8db9f494019fcea2c0148} 
-NORMAL\+\_\+\+MODE&\\
+NORMAL\+\_\+\+MODE&Vain normaalit (siniset) solut syntyvät \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{FAST\_MODE@{FAST\_MODE}!Boardsize.h@{Boardsize.h}}\index{Boardsize.h@{Boardsize.h}!FAST\_MODE@{FAST\_MODE}}}\Hypertarget{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea2f30c794294ff2100f9de4335a50d37d}\label{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea2f30c794294ff2100f9de4335a50d37d} 
-FAST\+\_\+\+MODE&\\
+FAST\+\_\+\+MODE&Vain nopeat (punaiset) solut syntyvät \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{BOTH\_MODE@{BOTH\_MODE}!Boardsize.h@{Boardsize.h}}\index{Boardsize.h@{Boardsize.h}!BOTH\_MODE@{BOTH\_MODE}}}\Hypertarget{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea40ffac244c5b99e481c086ba2afb8785}\label{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589dea40ffac244c5b99e481c086ba2afb8785} 
-BOTH\+\_\+\+MODE&\\
+BOTH\+\_\+\+MODE&Molemmat solutyypit voivat syntyä \\
 \hline
 
 \end{DoxyEnumFields}
@@ -149,6 +170,10 @@ BOTH\+\_\+\+MODE&\\
 \index{ready@{ready}!Boardsize.h@{Boardsize.h}}
 \doxysubsubsection{\texorpdfstring{ready}{ready}}
 {\footnotesize\ttfamily enum \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789a}{ready}}}
+
+
+
+Valmiit kuviot tiedostovalikkoa varten. 
 
 \begin{DoxyEnumFields}{Enumerator}
 \raisebox{\heightof{T}}[0pt][0pt]{\index{Blinker@{Blinker}!Boardsize.h@{Boardsize.h}}\index{Boardsize.h@{Boardsize.h}!Blinker@{Blinker}}}\Hypertarget{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789aa217954c024e9ed07b80cb6f90aa3f79f}\label{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789aa217954c024e9ed07b80cb6f90aa3f79f} 
@@ -173,8 +198,7 @@ Saved\+Game&\\
 \doxysubsubsection{\texorpdfstring{askRounds()}{askRounds()}}
 {\footnotesize\ttfamily int ask\+Rounds (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -187,8 +211,7 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{BiomeMenu()}{BiomeMenu()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} Biome\+Menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -201,8 +224,7 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{Boardsize()}{Boardsize()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{structBoardSize}{Board\+Size}} Boardsize (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -215,11 +237,30 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{CountFastNeighbors()}{CountFastNeighbors()}}
 {\footnotesize\ttfamily int Count\+Fast\+Neighbors (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]},  }\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})}
 
-file\+: \doxylink{gameoflife1_8c}{gameoflife1.\+c} author\+: e2402230 date\+: 21.\+09.\+2025 version\+: 1.\+0
 
-brief\+: Game of lifen säännöt Each cell with one or no neighbours\textquotesingle{} dies, as if by loneliness. Each cell with four or more neighbours dies, as if by overpopulation. Each cell with two or three neighbours survives. Each cell with three neighbours becomes populated.
 
-This software is released under the GPL License. Here is the caller graph for this function\+:
+Laskee "{}nopeiden"{} (tyyppi 2) naapureiden määrän. 
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em rows} & Laudan rivit. \\
+\hline
+{\em cols} & Laudan sarakkeet. \\
+\hline
+{\em board} & Pelilauta. \\
+\hline
+{\em row} & Solun rivi. \\
+\hline
+{\em col} & Solun sarake. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int Naapureiden määrä (0-\/8). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -233,7 +274,30 @@ This software is released under the GPL License. Here is the caller graph for th
 \doxysubsubsection{\texorpdfstring{CountLiveNeighbors()}{CountLiveNeighbors()}}
 {\footnotesize\ttfamily int Count\+Live\+Neighbors (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]},  }\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:
+
+
+Laskee "{}normaalien"{} (tyyppi 1) naapureiden määrän. 
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em rows} & Laudan rivit. \\
+\hline
+{\em cols} & Laudan sarakkeet. \\
+\hline
+{\em board} & Pelilauta. \\
+\hline
+{\em row} & Solun rivi. \\
+\hline
+{\em col} & Solun sarake. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int Naapureiden määrä (0-\/8). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
 \nopagebreak
 \begin{figure}[H]
 \begin{center}
@@ -247,16 +311,14 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{HandleEndGame()}{HandleEndGame()}}
 {\footnotesize\ttfamily int Handle\+End\+Game (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
 
-Here is the call graph for this function\+:
-\nopagebreak
+Here is the call graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=288pt]{Boardsize_8h_a2d1a9faf24d7ccfc52ccafe2e08befd3_cgraph}
 \end{center}
 \end{figure}
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -269,6 +331,13 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{HasFastLiveCells()}{HasFastLiveCells()}}
 {\footnotesize\ttfamily int Has\+Fast\+Live\+Cells (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
 
+
+
+Tarkistaa onko laudalla yhtään nopeaa elävää solua. 
+
+\begin{DoxyReturn}{Returns}
+1 jos on, 0 jos ei. 
+\end{DoxyReturn}
 Here is the caller graph for this function\+:
 \nopagebreak
 \begin{figure}[H]
@@ -283,6 +352,13 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{HasLiveCells()}{HasLiveCells()}}
 {\footnotesize\ttfamily int Has\+Live\+Cells (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
 
+
+
+Tarkistaa onko laudalla yhtään normaalia elävää solua. 
+
+\begin{DoxyReturn}{Returns}
+1 jos on, 0 jos ei. 
+\end{DoxyReturn}
 Here is the caller graph for this function\+:
 \nopagebreak
 \begin{figure}[H]
@@ -297,8 +373,7 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{loadConfig()}{loadConfig()}}
 {\footnotesize\ttfamily int load\+Config (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -311,8 +386,7 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{loadPattern()}{loadPattern()}}
 {\footnotesize\ttfamily int load\+Pattern (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -325,8 +399,7 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{PopulationMenu()}{PopulationMenu()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} Population\+Menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -339,8 +412,7 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{saveConfig()}{saveConfig()}}
 {\footnotesize\ttfamily void save\+Config (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{\mbox{\hyperlink{structBoardSize}{Board\+Size}}}]{size,  }\item[{\mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}}}]{mode,  }\item[{\mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}}]{biome,  }\item[{int}]{gens }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -353,8 +425,7 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{savePattern()}{savePattern()}}
 {\footnotesize\ttfamily int save\+Pattern (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -369,25 +440,22 @@ Here is the caller graph for this function\+:
 
 
 
-Käynnistää Game of Life -\/pääsilmukan. 
+Käynnistää pelin pääsilmukan. 
 
 
 \begin{DoxyItemize}
-\item Tämä funktio hoitaa pelin piirtämisen, logiikan laskemisen ja kierrosten hallinnan.
+\item Hoitaa piirtämisen ncurses-\/kirjastolla, laskee sukupolvet ja hallitsee pelin nopeutta. Sisältää tarkistuksen ikkunan koolle.
 \item 
 \begin{DoxyParams}{Parameters}
-{\em size} & Pelilaudan koko (\doxylink{structBoardSize}{Board\+Size} struct). \\
+{\em size} & Pelilaudan koko (rivit ja sarakkeet). \\
 \hline
-{\em mode} & Pelimoodi (NORMAL\+\_\+\+MODE, FAST\+\_\+\+MODE, BOTH\+\_\+\+MODE). \\
+{\em mode} & Pelimoodi (NORMAL, FAST, BOTH). \\
 \hline
-{\em biome} & Valittu biomi (BIOME\+\_\+\+SNOW, BIOME\+\_\+\+FOREST). \\
+{\em biome} & Valittu biomi (SNOW, FOREST). \\
 \hline
 {\em board} & Osoitin pelilautataulukkoon. \\
 \hline
 \end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-void 
-\end{DoxyReturn}
 
 \end{DoxyItemize}Here is the call graph for this function\+:
 \nopagebreak

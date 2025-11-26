@@ -1,11 +1,11 @@
 <map id="start_game" name="start_game">
-<area shape="rect" id="Node000001" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="5,80,101,105"/>
-<area shape="rect" id="Node000002" href="$gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42" title=" " alt="" coords="150,5,302,31"/>
+<area shape="rect" id="Node000001" title="Käynnistää pelin pääsilmukan." alt="" coords="5,80,101,105"/>
+<area shape="rect" id="Node000002" href="$gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42" title="Laskee &quot;nopeiden&quot; (tyyppi 2) naapureiden määrän." alt="" coords="150,5,302,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,77,148,40,166,33,168,38,150,44,77,82"/>
-<area shape="rect" id="Node000003" href="$gameoflife1_8c.html#a390a322389cc3584fade311f1ed0bca2" title=" " alt="" coords="149,55,303,80"/>
+<area shape="rect" id="Node000003" href="$gameoflife1_8c.html#a390a322389cc3584fade311f1ed0bca2" title="Laskee &quot;normaalien&quot; (tyyppi 1) naapureiden määrän." alt="" coords="149,55,303,80"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="101,83,135,78,136,83,102,88"/>
-<area shape="rect" id="Node000004" href="$gameoflife1_8c.html#ac01247a823e6a95efeb2ffad22c66f3f" title=" " alt="" coords="160,104,292,129"/>
+<area shape="rect" id="Node000004" href="$gameoflife1_8c.html#ac01247a823e6a95efeb2ffad22c66f3f" title="Tarkistaa onko laudalla yhtään nopeaa elävää solua." alt="" coords="160,104,292,129"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="102,97,147,103,146,108,101,102"/>
-<area shape="rect" id="Node000005" href="$gameoflife1_8c.html#a29a278ea70fd083f6091d9ae8b1b5ff4" title=" " alt="" coords="173,153,279,179"/>
+<area shape="rect" id="Node000005" href="$gameoflife1_8c.html#a29a278ea70fd083f6091d9ae8b1b5ff4" title="Tarkistaa onko laudalla yhtään normaalia elävää solua." alt="" coords="173,153,279,179"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="79,103,150,138,171,146,169,151,148,143,76,108"/>
 </map>

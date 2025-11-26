@@ -78,13 +78,16 @@ $(function() {
   <div class="headertitle"><div class="title">Boardsize.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Pelin vakiot, tietotyypit ja funktioiden esittelyt.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;ncurses.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for Boardsize.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="Boardsize_8h__incl.png" border="0" usemap="#aBoardsize_8h" alt=""/></div>
 <map name="aBoardsize_8h" id="aBoardsize_8h">
-<area shape="rect" title=" " alt="" coords="5,5,104,31"/>
+<area shape="rect" title="Pelin vakiot, tietotyypit ja funktioiden esittelyt." alt="" coords="5,5,104,31"/>
 <area shape="rect" title=" " alt="" coords="13,79,97,104"/>
 <area shape="poly" title=" " alt="" coords="57,31,57,65,52,65,52,31"/>
 </map>
@@ -94,8 +97,8 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="Boardsize_8h__dep__incl.png" border="0" usemap="#aBoardsize_8hdep" alt=""/></div>
 <map name="aBoardsize_8hdep" id="aBoardsize_8hdep">
-<area shape="rect" title=" " alt="" coords="125,5,223,31"/>
-<area shape="rect" href="gameoflife1_8c.html" title=" " alt="" coords="5,79,116,104"/>
+<area shape="rect" title="Pelin vakiot, tietotyypit ja funktioiden esittelyt." alt="" coords="125,5,223,31"/>
+<area shape="rect" href="gameoflife1_8c.html" title="Sisältää pelin pääsilmukan ja logiikan säännöt." alt="" coords="5,79,116,104"/>
 <area shape="poly" title=" " alt="" coords="145,40,81,81,78,76,142,36"/>
 <area shape="rect" href="main_8c.html" title=" " alt="" coords="141,79,207,104"/>
 <area shape="poly" title=" " alt="" coords="177,44,177,79,171,79,171,44"/>
@@ -109,8 +112,10 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBoardSize.html">BoardSize</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Määrittelee pelilaudan koon.  <a href="structBoardSize.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcell.html">cell</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Yksittäisen solun tila.  <a href="structcell.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
@@ -126,15 +131,18 @@ Enumerations</h2></td></tr>
 , <a class="el" href="Boardsize_8h.html#aaf5ef5a17b53e9997c837b07015589dea2f30c794294ff2100f9de4335a50d37d">FAST_MODE</a> = 2
 , <a class="el" href="Boardsize_8h.html#aaf5ef5a17b53e9997c837b07015589dea40ffac244c5b99e481c086ba2afb8785">BOTH_MODE</a> = 3
  }</td></tr>
+<tr class="memdesc:aaf5ef5a17b53e9997c837b07015589de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pelimoodit, jotka määrittävät syntymissäännöt.  <a href="Boardsize_8h.html#aaf5ef5a17b53e9997c837b07015589de">More...</a><br /></td></tr>
 <tr class="separator:aaf5ef5a17b53e9997c837b07015589de"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:addc943e48d3e353239a2d443df95bd5b" id="r_addc943e48d3e353239a2d443df95bd5b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5b">Biome</a> { <a class="el" href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5ba2b3ba0b6cd361619663ee1eb78988c87">BIOME_SNOW</a> = 0
 , <a class="el" href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5ba36a45683f33f0fbbc6867c6a54b11ac1">BIOME_FOREST</a> = 1
  }</td></tr>
+<tr class="memdesc:addc943e48d3e353239a2d443df95bd5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Biomit, jotka vaikuttavat selviytymissääntöihin.  <a href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5b">More...</a><br /></td></tr>
 <tr class="separator:addc943e48d3e353239a2d443df95bd5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab0db378e6ced1decdb42263d4cb2789a" id="r_ab0db378e6ced1decdb42263d4cb2789a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#ab0db378e6ced1decdb42263d4cb2789a">ready</a> { <a class="el" href="Boardsize_8h.html#ab0db378e6ced1decdb42263d4cb2789aa217954c024e9ed07b80cb6f90aa3f79f">Blinker</a> = 1
 , <a class="el" href="Boardsize_8h.html#ab0db378e6ced1decdb42263d4cb2789aac60d3e510d5f733a02397fcd875397ac">Glider</a> = 2
 , <a class="el" href="Boardsize_8h.html#ab0db378e6ced1decdb42263d4cb2789aab713de17a7b9379395039142ee458bc4">SavedGame</a> =3
  }</td></tr>
+<tr class="memdesc:ab0db378e6ced1decdb42263d4cb2789a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valmiit kuviot tiedostovalikkoa varten.  <a href="Boardsize_8h.html#ab0db378e6ced1decdb42263d4cb2789a">More...</a><br /></td></tr>
 <tr class="separator:ab0db378e6ced1decdb42263d4cb2789a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
@@ -145,28 +153,32 @@ Functions</h2></td></tr>
 <tr class="separator:a590b239da75eea6270577d2283baadb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0634b9a4034bcbc30b63d334f4bd35a8" id="r_a0634b9a4034bcbc30b63d334f4bd35a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5b">Biome</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a0634b9a4034bcbc30b63d334f4bd35a8">BiomeMenu</a> (void)</td></tr>
 <tr class="separator:a0634b9a4034bcbc30b63d334f4bd35a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8de7e7b17cf867ab2665d47725e7cba0" id="r_a8de7e7b17cf867ab2665d47725e7cba0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a8de7e7b17cf867ab2665d47725e7cba0">askRounds</a> (void)</td></tr>
+<tr class="separator:a8de7e7b17cf867ab2665d47725e7cba0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acc3146d8775d747b196ca15da5bee2d7" id="r_acc3146d8775d747b196ca15da5bee2d7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#acc3146d8775d747b196ca15da5bee2d7">loadPattern</a> (const char *filename, int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols])</td></tr>
 <tr class="separator:acc3146d8775d747b196ca15da5bee2d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a49d6322065eff79dffb106e27272b184" id="r_a49d6322065eff79dffb106e27272b184"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a49d6322065eff79dffb106e27272b184">savePattern</a> (const char *filename, int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols])</td></tr>
 <tr class="separator:a49d6322065eff79dffb106e27272b184"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a14fe1e0c3a7f3b45ce2cc1a3707866bb" id="r_a14fe1e0c3a7f3b45ce2cc1a3707866bb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a14fe1e0c3a7f3b45ce2cc1a3707866bb">saveConfig</a> (const char *filename, <a class="el" href="structBoardSize.html">BoardSize</a> size, <a class="el" href="Boardsize_8h.html#aaf5ef5a17b53e9997c837b07015589de">GameMode</a> mode, <a class="el" href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5b">Biome</a> biome, int gens)</td></tr>
 <tr class="separator:a14fe1e0c3a7f3b45ce2cc1a3707866bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8de7e7b17cf867ab2665d47725e7cba0" id="r_a8de7e7b17cf867ab2665d47725e7cba0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a8de7e7b17cf867ab2665d47725e7cba0">askRounds</a> (void)</td></tr>
-<tr class="separator:a8de7e7b17cf867ab2665d47725e7cba0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2d1a9faf24d7ccfc52ccafe2e08befd3" id="r_a2d1a9faf24d7ccfc52ccafe2e08befd3"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a2d1a9faf24d7ccfc52ccafe2e08befd3">HandleEndGame</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols])</td></tr>
-<tr class="separator:a2d1a9faf24d7ccfc52ccafe2e08befd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaa28cf5111739f1e3aee62f41572d346" id="r_aaa28cf5111739f1e3aee62f41572d346"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#aaa28cf5111739f1e3aee62f41572d346">loadConfig</a> (const char *filename)</td></tr>
 <tr class="separator:aaa28cf5111739f1e3aee62f41572d346"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d1a9faf24d7ccfc52ccafe2e08befd3" id="r_a2d1a9faf24d7ccfc52ccafe2e08befd3"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a2d1a9faf24d7ccfc52ccafe2e08befd3">HandleEndGame</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols])</td></tr>
+<tr class="separator:a2d1a9faf24d7ccfc52ccafe2e08befd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ebff0d88d2a3d836acfae9e4fc71c9e" id="r_a5ebff0d88d2a3d836acfae9e4fc71c9e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a5ebff0d88d2a3d836acfae9e4fc71c9e">start_game</a> (<a class="el" href="structBoardSize.html">BoardSize</a> size, <a class="el" href="Boardsize_8h.html#aaf5ef5a17b53e9997c837b07015589de">GameMode</a> mode, <a class="el" href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5b">Biome</a> <a class="el" href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5b">Biome</a>, <a class="el" href="structcell.html">cell</a> board[size.rows][size.cols])</td></tr>
-<tr class="memdesc:a5ebff0d88d2a3d836acfae9e4fc71c9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Käynnistää Game of Life -pääsilmukan.  <br /></td></tr>
+<tr class="memdesc:a5ebff0d88d2a3d836acfae9e4fc71c9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Käynnistää pelin pääsilmukan.  <br /></td></tr>
 <tr class="separator:a5ebff0d88d2a3d836acfae9e4fc71c9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac01247a823e6a95efeb2ffad22c66f3f" id="r_ac01247a823e6a95efeb2ffad22c66f3f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#ac01247a823e6a95efeb2ffad22c66f3f">HasFastLiveCells</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols])</td></tr>
+<tr class="memdesc:ac01247a823e6a95efeb2ffad22c66f3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tarkistaa onko laudalla yhtään nopeaa elävää solua.  <br /></td></tr>
 <tr class="separator:ac01247a823e6a95efeb2ffad22c66f3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a29a278ea70fd083f6091d9ae8b1b5ff4" id="r_a29a278ea70fd083f6091d9ae8b1b5ff4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a29a278ea70fd083f6091d9ae8b1b5ff4">HasLiveCells</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols])</td></tr>
+<tr class="memdesc:a29a278ea70fd083f6091d9ae8b1b5ff4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tarkistaa onko laudalla yhtään normaalia elävää solua.  <br /></td></tr>
 <tr class="separator:a29a278ea70fd083f6091d9ae8b1b5ff4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a390a322389cc3584fade311f1ed0bca2" id="r_a390a322389cc3584fade311f1ed0bca2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a390a322389cc3584fade311f1ed0bca2">CountLiveNeighbors</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols], int row, int col)</td></tr>
+<tr class="memdesc:a390a322389cc3584fade311f1ed0bca2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Laskee "normaalien" (tyyppi 1) naapureiden määrän.  <br /></td></tr>
 <tr class="separator:a390a322389cc3584fade311f1ed0bca2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac8f3e5dc7e159c60e7f94424a90d2a42" id="r_ac8f3e5dc7e159c60e7f94424a90d2a42"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#ac8f3e5dc7e159c60e7f94424a90d2a42">CountFastNeighbors</a> (int rows, int cols, <a class="el" href="structcell.html">cell</a> board[rows][cols], int row, int col)</td></tr>
+<tr class="memdesc:ac8f3e5dc7e159c60e7f94424a90d2a42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Laskee "nopeiden" (tyyppi 2) naapureiden määrän.  <br /></td></tr>
 <tr class="separator:ac8f3e5dc7e159c60e7f94424a90d2a42"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
@@ -180,7 +192,10 @@ Variables</h2></td></tr>
 <tr class="memitem:a41c586d4a31bb88ee0aa394d288a5684" id="r_a41c586d4a31bb88ee0aa394d288a5684"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Boardsize_8h.html#addc943e48d3e353239a2d443df95bd5b">Biome</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Boardsize_8h.html#a41c586d4a31bb88ee0aa394d288a5684">selected_biome</a></td></tr>
 <tr class="separator:a41c586d4a31bb88ee0aa394d288a5684"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Pelin vakiot, tietotyypit ja funktioiden esittelyt. </p>
+<dl class="section author"><dt>Author</dt><dd>e2402230 </dd></dl>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a5ff8fa319bd0b59d5c0653d6b3c6e003" name="a5ff8fa319bd0b59d5c0653d6b3c6e003"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5ff8fa319bd0b59d5c0653d6b3c6e003">&#9670;&#160;</a></span>LARGE_BOARD</h2>
 
@@ -221,9 +236,13 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Biomit, jotka vaikuttavat selviytymissääntöihin. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="addc943e48d3e353239a2d443df95bd5ba2b3ba0b6cd361619663ee1eb78988c87" name="addc943e48d3e353239a2d443df95bd5ba2b3ba0b6cd361619663ee1eb78988c87"></a>BIOME_SNOW&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="addc943e48d3e353239a2d443df95bd5ba36a45683f33f0fbbc6867c6a54b11ac1" name="addc943e48d3e353239a2d443df95bd5ba36a45683f33f0fbbc6867c6a54b11ac1"></a>BIOME_FOREST&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="addc943e48d3e353239a2d443df95bd5ba2b3ba0b6cd361619663ee1eb78988c87" name="addc943e48d3e353239a2d443df95bd5ba2b3ba0b6cd361619663ee1eb78988c87"></a>BIOME_SNOW&#160;</td><td class="fielddoc"><p>Lumi-biomi: tiukemmat selviytymissäännöt </p>
+</td></tr>
+<tr><td class="fieldname"><a id="addc943e48d3e353239a2d443df95bd5ba36a45683f33f0fbbc6867c6a54b11ac1" name="addc943e48d3e353239a2d443df95bd5ba36a45683f33f0fbbc6867c6a54b11ac1"></a>BIOME_FOREST&#160;</td><td class="fielddoc"><p>Metsä-biomi: löysemmät säännöt </p>
+</td></tr>
 </table>
 
 </div>
@@ -239,10 +258,15 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Pelimoodit, jotka määrittävät syntymissäännöt. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aaf5ef5a17b53e9997c837b07015589dea83feb61d42f8db9f494019fcea2c0148" name="aaf5ef5a17b53e9997c837b07015589dea83feb61d42f8db9f494019fcea2c0148"></a>NORMAL_MODE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaf5ef5a17b53e9997c837b07015589dea2f30c794294ff2100f9de4335a50d37d" name="aaf5ef5a17b53e9997c837b07015589dea2f30c794294ff2100f9de4335a50d37d"></a>FAST_MODE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="aaf5ef5a17b53e9997c837b07015589dea40ffac244c5b99e481c086ba2afb8785" name="aaf5ef5a17b53e9997c837b07015589dea40ffac244c5b99e481c086ba2afb8785"></a>BOTH_MODE&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aaf5ef5a17b53e9997c837b07015589dea83feb61d42f8db9f494019fcea2c0148" name="aaf5ef5a17b53e9997c837b07015589dea83feb61d42f8db9f494019fcea2c0148"></a>NORMAL_MODE&#160;</td><td class="fielddoc"><p>Vain normaalit (siniset) solut syntyvät </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaf5ef5a17b53e9997c837b07015589dea2f30c794294ff2100f9de4335a50d37d" name="aaf5ef5a17b53e9997c837b07015589dea2f30c794294ff2100f9de4335a50d37d"></a>FAST_MODE&#160;</td><td class="fielddoc"><p>Vain nopeat (punaiset) solut syntyvät </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaf5ef5a17b53e9997c837b07015589dea40ffac244c5b99e481c086ba2afb8785" name="aaf5ef5a17b53e9997c837b07015589dea40ffac244c5b99e481c086ba2afb8785"></a>BOTH_MODE&#160;</td><td class="fielddoc"><p>Molemmat solutyypit voivat syntyä </p>
+</td></tr>
 </table>
 
 </div>
@@ -258,6 +282,8 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Valmiit kuviot tiedostovalikkoa varten. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab0db378e6ced1decdb42263d4cb2789aa217954c024e9ed07b80cb6f90aa3f79f" name="ab0db378e6ced1decdb42263d4cb2789aa217954c024e9ed07b80cb6f90aa3f79f"></a>Blinker&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ab0db378e6ced1decdb42263d4cb2789aac60d3e510d5f733a02397fcd875397ac" name="ab0db378e6ced1decdb42263d4cb2789aac60d3e510d5f733a02397fcd875397ac"></a>Glider&#160;</td><td class="fielddoc"></td></tr>
@@ -398,16 +424,29 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>file: <a class="el" href="gameoflife1_8c.html">gameoflife1.c</a> author: e2402230 date: 21.09.2025 version: 1.0</p>
-<p>brief: Game of lifen säännöt Each cell with one or no neighbours' dies, as if by loneliness. Each cell with four or more neighbours dies, as if by overpopulation. Each cell with two or three neighbours survives. Each cell with three neighbours becomes populated.</p>
-<p>This software is released under the GPL License. </p>
+
+<p>Laskee "nopeiden" (tyyppi 2) naapureiden määrän. </p>
+<ul>
+<li><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rows</td><td>Laudan rivit. </td></tr>
+    <tr><td class="paramname">cols</td><td>Laudan sarakkeet. </td></tr>
+    <tr><td class="paramname">board</td><td>Pelilauta. </td></tr>
+    <tr><td class="paramname">row</td><td>Solun rivi. </td></tr>
+    <tr><td class="paramname">col</td><td>Solun sarake. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int Naapureiden määrä (0-8). </dd></dl>
+</li>
+</ul>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="Boardsize_8h_ac8f3e5dc7e159c60e7f94424a90d2a42_icgraph.png" border="0" usemap="#aBoardsize_8h_ac8f3e5dc7e159c60e7f94424a90d2a42_icgraph" alt=""/></div>
 <map name="aBoardsize_8h_ac8f3e5dc7e159c60e7f94424a90d2a42_icgraph" id="aBoardsize_8h_ac8f3e5dc7e159c60e7f94424a90d2a42_icgraph">
-<area shape="rect" title=" " alt="" coords="252,5,404,31"/>
-<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Laskee &quot;nopeiden&quot; (tyyppi 2) naapureiden määrän." alt="" coords="252,5,404,31"/>
+<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="poly" title=" " alt="" coords="238,21,204,21,204,15,238,15"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
@@ -459,13 +498,29 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Laskee "normaalien" (tyyppi 1) naapureiden määrän. </p>
+<ul>
+<li><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rows</td><td>Laudan rivit. </td></tr>
+    <tr><td class="paramname">cols</td><td>Laudan sarakkeet. </td></tr>
+    <tr><td class="paramname">board</td><td>Pelilauta. </td></tr>
+    <tr><td class="paramname">row</td><td>Solun rivi. </td></tr>
+    <tr><td class="paramname">col</td><td>Solun sarake. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int Naapureiden määrä (0-8). </dd></dl>
+</li>
+</ul>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="Boardsize_8h_a390a322389cc3584fade311f1ed0bca2_icgraph.png" border="0" usemap="#aBoardsize_8h_a390a322389cc3584fade311f1ed0bca2_icgraph" alt=""/></div>
 <map name="aBoardsize_8h_a390a322389cc3584fade311f1ed0bca2_icgraph" id="aBoardsize_8h_a390a322389cc3584fade311f1ed0bca2_icgraph">
-<area shape="rect" title=" " alt="" coords="252,5,405,31"/>
-<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Laskee &quot;normaalien&quot; (tyyppi 1) naapureiden määrän." alt="" coords="252,5,405,31"/>
+<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="poly" title=" " alt="" coords="238,21,204,21,204,15,238,15"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
@@ -561,13 +616,16 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Tarkistaa onko laudalla yhtään nopeaa elävää solua. </p>
+<dl class="section return"><dt>Returns</dt><dd>1 jos on, 0 jos ei. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="Boardsize_8h_ac01247a823e6a95efeb2ffad22c66f3f_icgraph.png" border="0" usemap="#aBoardsize_8h_ac01247a823e6a95efeb2ffad22c66f3f_icgraph" alt=""/></div>
 <map name="aBoardsize_8h_ac01247a823e6a95efeb2ffad22c66f3f_icgraph" id="aBoardsize_8h_ac01247a823e6a95efeb2ffad22c66f3f_icgraph">
-<area shape="rect" title=" " alt="" coords="252,5,384,31"/>
-<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Tarkistaa onko laudalla yhtään nopeaa elävää solua." alt="" coords="252,5,384,31"/>
+<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="poly" title=" " alt="" coords="238,21,204,21,204,15,238,15"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
@@ -607,13 +665,16 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Tarkistaa onko laudalla yhtään normaalia elävää solua. </p>
+<dl class="section return"><dt>Returns</dt><dd>1 jos on, 0 jos ei. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="Boardsize_8h_a29a278ea70fd083f6091d9ae8b1b5ff4_icgraph.png" border="0" usemap="#aBoardsize_8h_a29a278ea70fd083f6091d9ae8b1b5ff4_icgraph" alt=""/></div>
 <map name="aBoardsize_8h_a29a278ea70fd083f6091d9ae8b1b5ff4_icgraph" id="aBoardsize_8h_a29a278ea70fd083f6091d9ae8b1b5ff4_icgraph">
-<area shape="rect" title=" " alt="" coords="252,5,359,31"/>
-<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Tarkistaa onko laudalla yhtään normaalia elävää solua." alt="" coords="252,5,359,31"/>
+<area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="poly" title=" " alt="" coords="238,21,204,21,204,15,238,15"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
@@ -878,19 +939,18 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Käynnistää Game of Life -pääsilmukan. </p>
+<p>Käynnistää pelin pääsilmukan. </p>
 <ul>
-<li>Tämä funktio hoitaa pelin piirtämisen, logiikan laskemisen ja kierrosten hallinnan.</li>
+<li>Hoitaa piirtämisen ncurses-kirjastolla, laskee sukupolvet ja hallitsee pelin nopeutta. Sisältää tarkistuksen ikkunan koolle.</li>
 <li><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>Pelilaudan koko (<a class="el" href="structBoardSize.html">BoardSize</a> struct). </td></tr>
-    <tr><td class="paramname">mode</td><td>Pelimoodi (NORMAL_MODE, FAST_MODE, BOTH_MODE). </td></tr>
-    <tr><td class="paramname">biome</td><td>Valittu biomi (BIOME_SNOW, BIOME_FOREST). </td></tr>
+    <tr><td class="paramname">size</td><td>Pelilaudan koko (rivit ja sarakkeet). </td></tr>
+    <tr><td class="paramname">mode</td><td>Pelimoodi (NORMAL, FAST, BOTH). </td></tr>
+    <tr><td class="paramname">biome</td><td>Valittu biomi (SNOW, FOREST). </td></tr>
     <tr><td class="paramname">board</td><td>Osoitin pelilautataulukkoon. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>void </dd></dl>
 </li>
 </ul>
 <div class="dynheader">
@@ -898,14 +958,14 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="Boardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e_cgraph.png" border="0" usemap="#aBoardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e_cgraph" alt=""/></div>
 <map name="aBoardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e_cgraph" id="aBoardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e_cgraph">
-<area shape="rect" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="5,80,101,105"/>
-<area shape="rect" href="gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42" title=" " alt="" coords="150,5,302,31"/>
+<area shape="rect" title="Käynnistää pelin pääsilmukan." alt="" coords="5,80,101,105"/>
+<area shape="rect" href="gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42" title="Laskee &quot;nopeiden&quot; (tyyppi 2) naapureiden määrän." alt="" coords="150,5,302,31"/>
 <area shape="poly" title=" " alt="" coords="75,77,148,40,166,33,168,38,150,44,77,82"/>
-<area shape="rect" href="gameoflife1_8c.html#a390a322389cc3584fade311f1ed0bca2" title=" " alt="" coords="149,55,303,80"/>
+<area shape="rect" href="gameoflife1_8c.html#a390a322389cc3584fade311f1ed0bca2" title="Laskee &quot;normaalien&quot; (tyyppi 1) naapureiden määrän." alt="" coords="149,55,303,80"/>
 <area shape="poly" title=" " alt="" coords="101,83,135,78,136,83,102,88"/>
-<area shape="rect" href="gameoflife1_8c.html#ac01247a823e6a95efeb2ffad22c66f3f" title=" " alt="" coords="160,104,292,129"/>
+<area shape="rect" href="gameoflife1_8c.html#ac01247a823e6a95efeb2ffad22c66f3f" title="Tarkistaa onko laudalla yhtään nopeaa elävää solua." alt="" coords="160,104,292,129"/>
 <area shape="poly" title=" " alt="" coords="102,97,147,103,146,108,101,102"/>
-<area shape="rect" href="gameoflife1_8c.html#a29a278ea70fd083f6091d9ae8b1b5ff4" title=" " alt="" coords="173,153,279,179"/>
+<area shape="rect" href="gameoflife1_8c.html#a29a278ea70fd083f6091d9ae8b1b5ff4" title="Tarkistaa onko laudalla yhtään normaalia elävää solua." alt="" coords="173,153,279,179"/>
 <area shape="poly" title=" " alt="" coords="79,103,150,138,171,146,169,151,148,143,76,108"/>
 </map>
 </div>
@@ -914,7 +974,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="Boardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e_icgraph.png" border="0" usemap="#aBoardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e_icgraph" alt=""/></div>
 <map name="aBoardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e_icgraph" id="aBoardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e_icgraph">
-<area shape="rect" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="108,5,204,31"/>
+<area shape="rect" title="Käynnistää pelin pääsilmukan." alt="" coords="108,5,204,31"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>

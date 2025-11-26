@@ -4,15 +4,15 @@
  * date:    21.09.2025
  * version: 1.0
  *
- * brief: Game of lifen säännöt
-Each cell with one or no neighbours' dies, as if by loneliness.
-Each cell with four or more neighbours dies, as if by overpopulation.
-Each cell with two or three neighbours survives.
-Each cell with three neighbours becomes populated.
+ *@file gameoflife1.c
+ * @brief Sisältää pelin pääsilmukan ja logiikan säännöt.
  *
- *
- *
- * This software is released under the GPL License.
+ * @details Game of Lifen säännöt tässä toteutuksessa:
+ * - Solu kuolee yksinäisyyteen (0-1 naapuria).
+ * - Solu kuolee ylikansoitukseen (4+ naapuria).
+ * - Solu selviää 2-3 naapurilla.
+ * - Uusi solu syntyy 3 naapurilla.
+ * - Eri biomit ja moodit muuttavat näitä rajoja hieman.
  */
 
 
@@ -29,16 +29,16 @@ int HasLiveCells(int rows, int cols, cell board[rows][cols]);
 int HasFastLiveCells(int rows, int cols, cell board[rows][cols]);
 
 
-//pääfunktio
+
+
 /**
- * @brief Käynnistää Game of Life -pääsilmukan.
- * * Tämä funktio hoitaa pelin piirtämisen, logiikan laskemisen ja
- * kierrosten hallinnan.
- * * @param size Pelilaudan koko (BoardSize struct).
- * @param mode Pelimoodi (NORMAL_MODE, FAST_MODE, BOTH_MODE).
- * @param biome Valittu biomi (BIOME_SNOW, BIOME_FOREST).
+ * @brief Käynnistää pelin pääsilmukan.
+ * * Hoitaa piirtämisen ncurses-kirjastolla, laskee sukupolvet ja
+ * hallitsee pelin nopeutta. Sisältää tarkistuksen ikkunan koolle.
+ * * @param size Pelilaudan koko (rivit ja sarakkeet).
+ * @param mode Pelimoodi (NORMAL, FAST, BOTH).
+ * @param biome Valittu biomi (SNOW, FOREST).
  * @param board Osoitin pelilautataulukkoon.
- * @return void
  */
 void start_game(BoardSize size, GameMode mode, Biome biome, cell board[size.rows][size.cols])
 {
@@ -196,8 +196,15 @@ for (int row = 1; row < size.rows -1; row++)
 
 
 
-
-// funktio, jolla katsotaan elävän solun naaurit
+/**
+ * @brief Laskee "normaalien" (tyyppi 1) naapureiden määrän.
+ * * @param rows Laudan rivit.
+ * @param cols Laudan sarakkeet.
+ * @param board Pelilauta.
+ * @param row Solun rivi.
+ * @param col Solun sarake.
+ * @return int Naapureiden määrä (0-8).
+ */
 int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int col) {
   // Reunasoluilla ei ole naapureita
     int sum = 0; // laskee kaikkien elävien solujen määrän (1 tai 2)
@@ -214,6 +221,16 @@ int CountLiveNeighbors(int rows, int cols, cell board[rows][cols], int row, int 
     }
     return sum;
 }
+
+/**
+ * @brief Laskee "nopeiden" (tyyppi 2) naapureiden määrän.
+ * * @param rows Laudan rivit.
+ * @param cols Laudan sarakkeet.
+ * @param board Pelilauta.
+ * @param row Solun rivi.
+ * @param col Solun sarake.
+ * @return int Naapureiden määrä (0-8).
+ */
 int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int col) {
       // Reunasoluilla ei ole naapureita
   
@@ -233,7 +250,10 @@ int CountFastNeighbors(int rows, int cols, cell board[rows][cols], int row, int 
 }
 
 
-// tarkistaa onko laudalla eläviä soluja
+/**
+ * @brief Tarkistaa onko laudalla yhtään normaalia elävää solua.
+ * @return 1 jos on, 0 jos ei.
+ */
 int HasLiveCells(int rows, int cols, cell board[rows][cols])
 {
   for (int row = 1; row < rows - 1; row++)
@@ -243,6 +263,10 @@ int HasLiveCells(int rows, int cols, cell board[rows][cols])
   return 0;
 }
 
+/**
+ * @brief Tarkistaa onko laudalla yhtään nopeaa elävää solua.
+ * @return 1 jos on, 0 jos ei.
+ */
 int HasFastLiveCells(int rows, int cols,cell board[rows][cols])
 {
   for (int row = 1; row < rows - 1; row++)

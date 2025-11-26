@@ -16,7 +16,7 @@
 <area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="46,227,73,256,109,286,132,298,129,303,107,291,69,260,42,230"/>
 <area shape="rect" id="Node000011" href="$menuu_8c.html#ac3812ca435ffaa4f622dc7fb8af8bfa9" title=" " alt="" coords="128,351,219,376"/>
 <area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="41,227,65,279,85,310,110,336,118,342,115,346,106,340,81,313,61,282,36,229"/>
-<area shape="rect" id="Node000015" href="$gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää Game of Life &#45;pääsilmukan." alt="" coords="125,473,221,499"/>
+<area shape="rect" id="Node000015" href="$gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="125,473,221,499"/>
 <area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="41,227,68,296,110,386,157,461,153,464,106,389,63,298,36,229"/>
 <area shape="rect" id="Node000006" href="$menuu_8c.html#a14fe1e0c3a7f3b45ce2cc1a3707866bb" title=" " alt="" coords="316,129,411,155"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="239,155,302,147,303,152,239,160"/>
@@ -28,12 +28,12 @@
 <area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="219,355,306,343,307,348,219,360"/>
 <area shape="rect" id="Node000014" href="$menuu_8c.html#a436c8774aba580fcdba20c5ffa93c324" title=" " alt="" coords="300,375,427,400"/>
 <area shape="poly" id="edge13_Node000011_Node000014" title=" " alt="" coords="219,366,287,375,286,380,219,372"/>
-<area shape="rect" id="Node000016" href="$gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42" title=" " alt="" coords="287,424,439,449"/>
+<area shape="rect" id="Node000016" href="$gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42" title="Laskee &quot;nopeiden&quot; (tyyppi 2) naapureiden määrän." alt="" coords="287,424,439,449"/>
 <area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="221,471,300,450,301,455,222,476"/>
-<area shape="rect" id="Node000017" href="$gameoflife1_8c.html#a390a322389cc3584fade311f1ed0bca2" title=" " alt="" coords="287,473,440,499"/>
+<area shape="rect" id="Node000017" href="$gameoflife1_8c.html#a390a322389cc3584fade311f1ed0bca2" title="Laskee &quot;normaalien&quot; (tyyppi 1) naapureiden määrän." alt="" coords="287,473,440,499"/>
 <area shape="poly" id="edge16_Node000015_Node000017" title=" " alt="" coords="221,483,273,483,273,489,221,489"/>
-<area shape="rect" id="Node000018" href="$gameoflife1_8c.html#ac01247a823e6a95efeb2ffad22c66f3f" title=" " alt="" coords="297,523,429,548"/>
+<area shape="rect" id="Node000018" href="$gameoflife1_8c.html#ac01247a823e6a95efeb2ffad22c66f3f" title="Tarkistaa onko laudalla yhtään nopeaa elävää solua." alt="" coords="297,523,429,548"/>
 <area shape="poly" id="edge17_Node000015_Node000018" title=" " alt="" coords="222,496,301,517,300,522,221,501"/>
-<area shape="rect" id="Node000019" href="$gameoflife1_8c.html#a29a278ea70fd083f6091d9ae8b1b5ff4" title=" " alt="" coords="310,572,417,597"/>
+<area shape="rect" id="Node000019" href="$gameoflife1_8c.html#a29a278ea70fd083f6091d9ae8b1b5ff4" title="Tarkistaa onko laudalla yhtään normaalia elävää solua." alt="" coords="310,572,417,597"/>
 <area shape="poly" id="edge18_Node000015_Node000019" title=" " alt="" coords="193,497,235,526,288,557,306,565,304,570,285,562,232,531,190,501"/>
 </map>
