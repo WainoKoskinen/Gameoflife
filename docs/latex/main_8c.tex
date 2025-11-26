@@ -4,8 +4,7 @@
 {\ttfamily \#include $<$stdio.\+h$>$}\newline
 {\ttfamily \#include "{}Boardsize.\+h"{}}\newline
 {\ttfamily \#include $<$string.\+h$>$}\newline
-Include dependency graph for main.\+c\+:
-\nopagebreak
+Include dependency graph for main.\+c\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -16,13 +15,13 @@ Include dependency graph for main.\+c\+:
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{main_8c_a7f3db509b04b31b00f287fa6b8959fad}{menu}} (void)
-\item 
+\begin{DoxyCompactList}\small\item\em Näyttää pelin päävalikon (Play / Quit). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{main_8c_a7da00863dda308fb78571713f3c178a3}{Game\+Settings}} (void)
-\item 
+\begin{DoxyCompactList}\small\item\em Valikko pelitavan valintaan (New Game / Files). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{main_8c_afa75e260affd6f3462251617a835265d}{New\+Game}} (void)
-\item 
+\begin{DoxyCompactList}\small\item\em Uuden pelin asetusten konfigurointivalikko. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{main_8c_a8572dabb9e22a8b01936807e5ad9deb7}{file\+Menu}} (void)
-\item 
+\begin{DoxyCompactList}\small\item\em Valikko valmiin kuvion tai tallennetun pelin lataamiseen. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variables}
@@ -45,7 +44,18 @@ int \mbox{\hyperlink{main_8c_ad160f9e19ae255ecd57b10d823217c39}{max\+Generations
 \doxysubsubsection{\texorpdfstring{fileMenu()}{fileMenu()}}
 {\footnotesize\ttfamily int file\+Menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Valikko valmiin kuvion tai tallennetun pelin lataamiseen. 
+
+
+\begin{DoxyItemize}
+\item \begin{DoxyReturn}{Returns}
+ready Valittu kuvio-\/enum (Blinker, Glider tai Saved\+Game). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -58,7 +68,18 @@ Here is the caller graph for this function\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{GameSettings()}{GameSettings()}}
 {\footnotesize\ttfamily int Game\+Settings (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Valikko pelitavan valintaan (New Game / Files). 
+
+
+\begin{DoxyItemize}
+\item \begin{DoxyReturn}{Returns}
+int 0 jos "{}\+New Game"{}, 1 jos "{}\+Files"{} (tallennetun lataus). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -85,7 +106,19 @@ Here is the call graph for this function\+:
 \doxysubsubsection{\texorpdfstring{menu()}{menu()}}
 {\footnotesize\ttfamily int menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Näyttää pelin päävalikon (Play / Quit). 
+
+
+\begin{DoxyItemize}
+\item Luodaan ncurses-\/ikkuna, jossa käyttäjä voi valita nuolinäppäimillä haluaako pelata vai lopettaa.
+\item \begin{DoxyReturn}{Returns}
+int 0 jos käyttäjä valitsee "{}\+Play"{}, 1 jos "{}\+Quit"{}. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -98,14 +131,27 @@ Here is the caller graph for this function\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{NewGame()}{NewGame()}}
 {\footnotesize\ttfamily int New\+Game (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the call graph for this function\+:\nopagebreak
+
+
+Uuden pelin asetusten konfigurointivalikko. 
+
+
+\begin{DoxyItemize}
+\item Käyttäjä voi säätää tässä valikossa Biomin, Populaation ja Laudan koon ennen pelin aloitusta ("{}\+Start"{}).
+\item \begin{DoxyReturn}{Returns}
+int Palauttaa 3 kun käyttäjä valitsee "{}\+Start"{}. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the call graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=279pt]{main_8c_afa75e260affd6f3462251617a835265d_cgraph}
 \end{center}
 \end{figure}
-Here is the caller graph for this function\+:\nopagebreak
+Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

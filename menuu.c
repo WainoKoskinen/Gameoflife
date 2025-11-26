@@ -1,10 +1,30 @@
 /* Menu valikko tehty moodlen videoiden ohjeiden mukaan*/
 
+/**
+ * @file menuu.c
+ * @brief Käyttöliittymän, valikoiden ja tiedostonkäsittelyn toteutus.
+ * @author e2402230
+ * @date 2025-11-26
+ *
+ * @details Tämä tiedosto sisältää kaikki ncurses-pohjaiset valikot,
+ * käyttäjän syötteiden lukemisen sekä pelitilanteen tallennuksen
+ * ja latauksen tiedostoista.
+ */
 
+#include <stdio.h>
+#include <stdlib.h>
 #include <ncurses.h>
 #include "Boardsize.h"
 #include <string.h>
 
+
+
+/**
+ * @brief Näyttää pelin päävalikon (Play / Quit).
+ * * Luodaan ncurses-ikkuna, jossa käyttäjä voi valita nuolinäppäimillä
+ * haluaako pelata vai lopettaa.
+ * * @return int 0 jos käyttäjä valitsee "Play", 1 jos "Quit".
+ */
 int menu(void)
 {
     
@@ -65,6 +85,10 @@ int menu(void)
     }
 }
 
+/**
+ * @brief Valikko pelitavan valintaan (New Game / Files).
+ * * @return int 0 jos "New Game", 1 jos "Files" (tallennetun lataus).
+ */
 int GameSettings(void)
 {
     cbreak();
@@ -126,7 +150,12 @@ int GameSettings(void)
     }
 }
    
-
+/**
+ * @brief Uuden pelin asetusten konfigurointivalikko.
+ * * Käyttäjä voi säätää tässä valikossa Biomin, Populaation ja Laudan koon
+ * ennen pelin aloitusta ("Start").
+ * * @return int Palauttaa 3 kun käyttäjä valitsee "Start".
+ */
 int NewGame()
 {
     initscr();
@@ -206,7 +235,10 @@ int NewGame()
 
 
 
-
+/**
+ * @brief Valikko biomin valintaan (Snow / Forest).
+ * @return Biome Valittu biomi-enum (BIOME_SNOW tai BIOME_FOREST).
+ */
 Biome BiomeMenu(void) {
     int highlight = 0;
     
@@ -256,6 +288,10 @@ Biome BiomeMenu(void) {
     }
 }
 
+/**
+ * @brief Valikko populaation tyypin valintaan.
+ * @return GameMode Valittu pelimoodi (NORMAL_MODE, FAST_MODE tai BOTH_MODE).
+ */
 GameMode PopulationMenu(void) 
 {
   
@@ -307,7 +343,10 @@ GameMode PopulationMenu(void)
     }
 }
 
-
+/**
+ * @brief Valikko pelilaudan koon valintaan (Big / Small).
+ * @return BoardSize Valittu BoardSize-struct (LARGE_BOARD tai SMALL_BOARD).
+ */
 BoardSize Boardsize(void) {
     int highlight = 0;
     
@@ -351,7 +390,10 @@ BoardSize Boardsize(void) {
 //alempana kaikki file jutut
 
 
-
+/**
+ * @brief Valikko valmiin kuvion tai tallennetun pelin lataamiseen.
+ * * @return ready Valittu kuvio-enum (Blinker, Glider tai SavedGame).
+ */
 ready fileMenu(void)
 {
     
@@ -403,6 +445,18 @@ ready fileMenu(void)
 
 
 //lataa tiedostosta valmiin gameoflifen
+
+/**
+ * @brief Lataa pelikuvion tekstitiedostosta pelilaudalle.
+ * * Tiedosto luetaan merkki merkiltä. '1' tarkoittaa normaalia solua,
+ * '2' nopeaa solua, muut merkit tulkitaan tyhjiksi.
+ * * @param filename Ladattavan tiedoston nimi.
+ * @param rows Laudan rivimäärä.
+ * @param cols Laudan sarakemäärä.
+ * @param board Kohdetaulukko, johon tila ladataan.
+ * @return int 1 jos lataus onnistui, 0 jos tiedostoa ei voitu avata.
+ */
+
 int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols])
 {
     // 1. Nollaa lauta
@@ -445,6 +499,16 @@ int loadPattern(const char *filename, int rows, int cols, cell board[rows][cols]
 }
 
 // Tallentaa pelilaudan nykytilan tiedostoon (Ending conditions)
+/**
+ * @brief Tallentaa pelilaudan nykytilan tiedostoon.
+ * * Kirjoittaa tiedostoon riveittäin numeroita 0, 1 tai 2 vastaamaan solujen tilaa.
+ * * @param filename Tallennettavan tiedoston nimi.
+ * @param rows Laudan rivimäärä.
+ * @param cols Laudan sarakemäärä.
+ * @param board Taulukko, jonka tila tallennetaan.
+ * @return int 1 jos onnistui, 0 jos tiedostoa ei voitu avata.
+ */
+
 int savePattern(const char *filename, int rows, int cols, cell board[rows][cols])
 {
     FILE *f = fopen(filename, "w");
@@ -464,6 +528,15 @@ int savePattern(const char *filename, int rows, int cols, cell board[rows][cols]
 }
 
  //Tallentaa pelin asetukset tiedostoon (Configuration).
+/**
+ * @brief Tallentaa pelin konfiguraation (asetukset) tekstitiedostoon.
+ * * Tallentaa muuttujat muodossa "KEY=VALUE".
+ * * @param filename Tiedoston nimi (esim. "config.txt").
+ * @param size Pelilaudan koko.
+ * @param mode Pelimoodi.
+ * @param biome Valittu biomi.
+ * @param gens Kierrosten maksimimäärä.
+ */
 
 void saveConfig(const char *filename, BoardSize size, GameMode mode, Biome biome, int gens)
 {
@@ -480,6 +553,10 @@ void saveConfig(const char *filename, BoardSize size, GameMode mode, Biome biome
 }
 
 // Kysyy kierrokset keskellä ruutua
+/**
+ * @brief Kysyy käyttäjältä kierrosmäärän (generations).
+ * @return int Käyttäjän syöttämä kokonaisluku.
+ */
 int askRounds(void) {
     int rounds = 0;
     char *msg = "How many rounds?";
@@ -501,7 +578,15 @@ int askRounds(void) {
 
 // Hoitaa pelin lopetuksen ja tallennuksen
 // menuu.c
-
+/**
+ * @brief Hoitaa pelin päättymisen, tallennuksen ja poistumisen.
+ * * Näytetään Game Over -ruutu ja annetaan käyttäjälle mahdollisuus
+ * tallentaa peli ('s'), palata menuun ('m') tai lopettaa ('q').
+ * * @param rows Laudan rivit.
+ * @param cols Laudan sarakkeet.
+ * @param board Pelilauta tallennusta varten.
+ * @return int 0 jos palataan menuun, 1 jos ohjelma lopetetaan.
+ */
 int HandleEndGame(int rows, int cols, cell board[rows][cols])
 {
     clear();
@@ -561,6 +646,13 @@ int HandleEndGame(int rows, int cols, cell board[rows][cols])
 }
 
 // Lukee pelin asetukset tiedostosta
+/**
+ * @brief Lukee pelin asetukset (config.txt) tiedostosta.
+ * * Asettaa globaalit muuttujat (selected_board, selected_mode, jne.)
+ * tiedoston sisällön perusteella.
+ * * @param filename Konfiguraatiotiedoston nimi.
+ * @return int 1 jos luku onnistui, 0 jos tiedostoa ei löydy.
+ */
 int loadConfig(const char *filename)
 {
     FILE *f = fopen(filename, "r");

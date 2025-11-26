@@ -6,8 +6,7 @@ Pelin vakiot, tietotyypit ja funktioiden esittelyt.
 
 
 {\ttfamily \#include $<$ncurses.\+h$>$}\newline
-Include dependency graph for Boardsize.\+h\+:
-\nopagebreak
+Include dependency graph for Boardsize.\+h\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -57,23 +56,23 @@ enum \mbox{\hyperlink{Boardsize_8h_ab0db378e6ced1decdb42263d4cb2789a}{ready}} \{
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} \mbox{\hyperlink{Boardsize_8h_a436c8774aba580fcdba20c5ffa93c324}{Population\+Menu}} (void)
-\item 
+\begin{DoxyCompactList}\small\item\em Valikko populaation tyypin valintaan. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{structBoardSize}{Board\+Size}} \mbox{\hyperlink{Boardsize_8h_a590b239da75eea6270577d2283baadb8}{Boardsize}} (void)
-\item 
+\begin{DoxyCompactList}\small\item\em Valikko pelilaudan koon valintaan (Big / Small). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} \mbox{\hyperlink{Boardsize_8h_a0634b9a4034bcbc30b63d334f4bd35a8}{Biome\+Menu}} (void)
-\item 
+\begin{DoxyCompactList}\small\item\em Valikko biomin valintaan (Snow / Forest). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_a8de7e7b17cf867ab2665d47725e7cba0}{ask\+Rounds}} (void)
-\item 
+\begin{DoxyCompactList}\small\item\em Kysyy käyttäjältä kierrosmäärän (generations). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_acc3146d8775d747b196ca15da5bee2d7}{load\+Pattern}} (const char \texorpdfstring{$\ast$}{*}filename, int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
-\item 
+\begin{DoxyCompactList}\small\item\em Lataa pelikuvion tekstitiedostosta pelilaudalle. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_a49d6322065eff79dffb106e27272b184}{save\+Pattern}} (const char \texorpdfstring{$\ast$}{*}filename, int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
-\item 
+\begin{DoxyCompactList}\small\item\em Tallentaa pelilaudan nykytilan tiedostoon. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{Boardsize_8h_a14fe1e0c3a7f3b45ce2cc1a3707866bb}{save\+Config}} (const char \texorpdfstring{$\ast$}{*}filename, \mbox{\hyperlink{structBoardSize}{Board\+Size}} size, \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} mode, \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} biome, int gens)
-\item 
+\begin{DoxyCompactList}\small\item\em Tallentaa pelin konfiguraation (asetukset) tekstitiedostoon. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_aaa28cf5111739f1e3aee62f41572d346}{load\+Config}} (const char \texorpdfstring{$\ast$}{*}filename)
-\item 
+\begin{DoxyCompactList}\small\item\em Lukee pelin asetukset (config.\+txt) tiedostosta. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_a2d1a9faf24d7ccfc52ccafe2e08befd3}{Handle\+End\+Game}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
-\item 
+\begin{DoxyCompactList}\small\item\em Hoitaa pelin päättymisen, tallennuksen ja poistumisen. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{Boardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e}{start\+\_\+game}} (\mbox{\hyperlink{structBoardSize}{Board\+Size}} size, \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} mode, \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}size.\+rows\mbox{]}\mbox{[}size.\+cols\mbox{]})
 \begin{DoxyCompactList}\small\item\em Käynnistää pelin pääsilmukan. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{Boardsize_8h_ac01247a823e6a95efeb2ffad22c66f3f}{Has\+Fast\+Live\+Cells}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
@@ -198,7 +197,15 @@ Saved\+Game&\\
 \doxysubsubsection{\texorpdfstring{askRounds()}{askRounds()}}
 {\footnotesize\ttfamily int ask\+Rounds (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Kysyy käyttäjältä kierrosmäärän (generations). 
+
+\begin{DoxyReturn}{Returns}
+int Käyttäjän syöttämä kokonaisluku. 
+\end{DoxyReturn}
+Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -211,7 +218,15 @@ Here is the caller graph for this function\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{BiomeMenu()}{BiomeMenu()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} Biome\+Menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Valikko biomin valintaan (Snow / Forest). 
+
+\begin{DoxyReturn}{Returns}
+Biome Valittu biomi-\/enum (BIOME\+\_\+\+SNOW tai BIOME\+\_\+\+FOREST). 
+\end{DoxyReturn}
+Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -224,7 +239,15 @@ Here is the caller graph for this function\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{Boardsize()}{Boardsize()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{structBoardSize}{Board\+Size}} Boardsize (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Valikko pelilaudan koon valintaan (Big / Small). 
+
+\begin{DoxyReturn}{Returns}
+\doxylink{structBoardSize}{Board\+Size} Valittu Board\+Size-\/struct (LARGE\+\_\+\+BOARD tai SMALL\+\_\+\+BOARD). 
+\end{DoxyReturn}
+Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -260,8 +283,7 @@ Laskee "{}nopeiden"{} (tyyppi 2) naapureiden määrän.
 int Naapureiden määrä (0-\/8). 
 \end{DoxyReturn}
 
-\end{DoxyItemize}Here is the caller graph for this function\+:
-\nopagebreak
+\end{DoxyItemize}Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -297,8 +319,7 @@ Laskee "{}normaalien"{} (tyyppi 1) naapureiden määrän.
 int Naapureiden määrä (0-\/8). 
 \end{DoxyReturn}
 
-\end{DoxyItemize}Here is the caller graph for this function\+:
-\nopagebreak
+\end{DoxyItemize}Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -311,14 +332,36 @@ int Naapureiden määrä (0-\/8).
 \doxysubsubsection{\texorpdfstring{HandleEndGame()}{HandleEndGame()}}
 {\footnotesize\ttfamily int Handle\+End\+Game (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
 
-Here is the call graph for this function\+:\nopagebreak
+
+
+Hoitaa pelin päättymisen, tallennuksen ja poistumisen. 
+
+
+\begin{DoxyItemize}
+\item Näytetään Game Over -\/ruutu ja annetaan käyttäjälle mahdollisuus tallentaa peli (\textquotesingle{}s\textquotesingle{}), palata menuun (\textquotesingle{}m\textquotesingle{}) tai lopettaa (\textquotesingle{}q\textquotesingle{}).
+\item 
+\begin{DoxyParams}{Parameters}
+{\em rows} & Laudan rivit. \\
+\hline
+{\em cols} & Laudan sarakkeet. \\
+\hline
+{\em board} & Pelilauta tallennusta varten. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 0 jos palataan menuun, 1 jos ohjelma lopetetaan. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the call graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=288pt]{Boardsize_8h_a2d1a9faf24d7ccfc52ccafe2e08befd3_cgraph}
 \end{center}
 \end{figure}
-Here is the caller graph for this function\+:\nopagebreak
+Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -338,8 +381,7 @@ Tarkistaa onko laudalla yhtään nopeaa elävää solua.
 \begin{DoxyReturn}{Returns}
 1 jos on, 0 jos ei. 
 \end{DoxyReturn}
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -359,8 +401,7 @@ Tarkistaa onko laudalla yhtään normaalia elävää solua.
 \begin{DoxyReturn}{Returns}
 1 jos on, 0 jos ei. 
 \end{DoxyReturn}
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -373,7 +414,24 @@ Here is the caller graph for this function\+:
 \doxysubsubsection{\texorpdfstring{loadConfig()}{loadConfig()}}
 {\footnotesize\ttfamily int load\+Config (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Lukee pelin asetukset (config.\+txt) tiedostosta. 
+
+
+\begin{DoxyItemize}
+\item Asettaa globaalit muuttujat (selected\+\_\+board, selected\+\_\+mode, jne.) tiedoston sisällön perusteella.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em filename} & Konfiguraatiotiedoston nimi. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 jos luku onnistui, 0 jos tiedostoa ei löydy. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -386,7 +444,30 @@ Here is the caller graph for this function\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{loadPattern()}{loadPattern()}}
 {\footnotesize\ttfamily int load\+Pattern (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Lataa pelikuvion tekstitiedostosta pelilaudalle. 
+
+
+\begin{DoxyItemize}
+\item Tiedosto luetaan merkki merkiltä. \textquotesingle{}1\textquotesingle{} tarkoittaa normaalia solua, \textquotesingle{}2\textquotesingle{} nopeaa solua, muut merkit tulkitaan tyhjiksi.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em filename} & Ladattavan tiedoston nimi. \\
+\hline
+{\em rows} & Laudan rivimäärä. \\
+\hline
+{\em cols} & Laudan sarakemäärä. \\
+\hline
+{\em board} & Kohdetaulukko, johon tila ladataan. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 jos lataus onnistui, 0 jos tiedostoa ei voitu avata. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -399,7 +480,15 @@ Here is the caller graph for this function\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{PopulationMenu()}{PopulationMenu()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} Population\+Menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Valikko populaation tyypin valintaan. 
+
+\begin{DoxyReturn}{Returns}
+Game\+Mode Valittu pelimoodi (NORMAL\+\_\+\+MODE, FAST\+\_\+\+MODE tai BOTH\+\_\+\+MODE). 
+\end{DoxyReturn}
+Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -412,7 +501,29 @@ Here is the caller graph for this function\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{saveConfig()}{saveConfig()}}
 {\footnotesize\ttfamily void save\+Config (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{\mbox{\hyperlink{structBoardSize}{Board\+Size}}}]{size,  }\item[{\mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}}}]{mode,  }\item[{\mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}}]{biome,  }\item[{int}]{gens }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Tallentaa pelin konfiguraation (asetukset) tekstitiedostoon. 
+
+
+\begin{DoxyItemize}
+\item Tallentaa muuttujat muodossa "{}\+KEY=\+VALUE"{}.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em filename} & Tiedoston nimi (esim. "{}config.\+txt"{}). \\
+\hline
+{\em size} & Pelilaudan koko. \\
+\hline
+{\em mode} & Pelimoodi. \\
+\hline
+{\em biome} & Valittu biomi. \\
+\hline
+{\em gens} & Kierrosten maksimimäärä. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -425,7 +536,30 @@ Here is the caller graph for this function\+:\nopagebreak
 \doxysubsubsection{\texorpdfstring{savePattern()}{savePattern()}}
 {\footnotesize\ttfamily int save\+Pattern (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename,  }\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
 
-Here is the caller graph for this function\+:\nopagebreak
+
+
+Tallentaa pelilaudan nykytilan tiedostoon. 
+
+
+\begin{DoxyItemize}
+\item Kirjoittaa tiedostoon riveittäin numeroita 0, 1 tai 2 vastaamaan solujen tilaa.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em filename} & Tallennettavan tiedoston nimi. \\
+\hline
+{\em rows} & Laudan rivimäärä. \\
+\hline
+{\em cols} & Laudan sarakemäärä. \\
+\hline
+{\em board} & Taulukko, jonka tila tallennetaan. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 jos onnistui, 0 jos tiedostoa ei voitu avata. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -457,16 +591,14 @@ Käynnistää pelin pääsilmukan.
 \hline
 \end{DoxyParams}
 
-\end{DoxyItemize}Here is the call graph for this function\+:
-\nopagebreak
+\end{DoxyItemize}Here is the call graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
 \includegraphics[width=303pt]{Boardsize_8h_a5ebff0d88d2a3d836acfae9e4fc71c9e_cgraph}
 \end{center}
 \end{figure}
-Here is the caller graph for this function\+:
-\nopagebreak
+Here is the caller graph for this function\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode

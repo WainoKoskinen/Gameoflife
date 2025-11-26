@@ -100,12 +100,16 @@ Include dependency graph for main.c:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a7f3db509b04b31b00f287fa6b8959fad" id="r_a7f3db509b04b31b00f287fa6b8959fad"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a7f3db509b04b31b00f287fa6b8959fad">menu</a> (void)</td></tr>
+<tr class="memdesc:a7f3db509b04b31b00f287fa6b8959fad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Näyttää pelin päävalikon (Play / Quit).  <br /></td></tr>
 <tr class="separator:a7f3db509b04b31b00f287fa6b8959fad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7da00863dda308fb78571713f3c178a3" id="r_a7da00863dda308fb78571713f3c178a3"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a7da00863dda308fb78571713f3c178a3">GameSettings</a> (void)</td></tr>
+<tr class="memdesc:a7da00863dda308fb78571713f3c178a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valikko pelitavan valintaan (New Game / Files).  <br /></td></tr>
 <tr class="separator:a7da00863dda308fb78571713f3c178a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa75e260affd6f3462251617a835265d" id="r_afa75e260affd6f3462251617a835265d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#afa75e260affd6f3462251617a835265d">NewGame</a> (void)</td></tr>
+<tr class="memdesc:afa75e260affd6f3462251617a835265d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uuden pelin asetusten konfigurointivalikko.  <br /></td></tr>
 <tr class="separator:afa75e260affd6f3462251617a835265d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8572dabb9e22a8b01936807e5ad9deb7" id="r_a8572dabb9e22a8b01936807e5ad9deb7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a8572dabb9e22a8b01936807e5ad9deb7">fileMenu</a> (void)</td></tr>
+<tr class="memdesc:a8572dabb9e22a8b01936807e5ad9deb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valikko valmiin kuvion tai tallennetun pelin lataamiseen.  <br /></td></tr>
 <tr class="separator:a8572dabb9e22a8b01936807e5ad9deb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
 <tr class="separator:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -137,12 +141,18 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Valikko valmiin kuvion tai tallennetun pelin lataamiseen. </p>
+<ul>
+<li><dl class="section return"><dt>Returns</dt><dd>ready Valittu kuvio-enum (Blinker, Glider tai SavedGame). </dd></dl>
+</li>
+</ul>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="main_8c_a8572dabb9e22a8b01936807e5ad9deb7_icgraph.png" border="0" usemap="#amain_8c_a8572dabb9e22a8b01936807e5ad9deb7_icgraph" alt=""/></div>
 <map name="amain_8c_a8572dabb9e22a8b01936807e5ad9deb7_icgraph" id="amain_8c_a8572dabb9e22a8b01936807e5ad9deb7_icgraph">
-<area shape="rect" title=" " alt="" coords="108,5,187,31"/>
+<area shape="rect" title="Valikko valmiin kuvion tai tallennetun pelin lataamiseen." alt="" coords="108,5,187,31"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
@@ -165,12 +175,18 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Valikko pelitavan valintaan (New Game / Files). </p>
+<ul>
+<li><dl class="section return"><dt>Returns</dt><dd>int 0 jos "New Game", 1 jos "Files" (tallennetun lataus). </dd></dl>
+</li>
+</ul>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="main_8c_a7da00863dda308fb78571713f3c178a3_icgraph.png" border="0" usemap="#amain_8c_a7da00863dda308fb78571713f3c178a3_icgraph" alt=""/></div>
 <map name="amain_8c_a7da00863dda308fb78571713f3c178a3_icgraph" id="amain_8c_a7da00863dda308fb78571713f3c178a3_icgraph">
-<area shape="rect" title=" " alt="" coords="108,5,223,31"/>
+<area shape="rect" title="Valikko pelitavan valintaan (New Game / Files)." alt="" coords="108,5,223,31"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
@@ -198,33 +214,33 @@ Here is the call graph for this function:</div>
 <div class="center"><img src="main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4_cgraph.png" border="0" usemap="#amain_8c_ae66f6b31b5ad750f1fe042a706a4e3d4_cgraph" alt=""/></div>
 <map name="amain_8c_ae66f6b31b5ad750f1fe042a706a4e3d4_cgraph" id="amain_8c_ae66f6b31b5ad750f1fe042a706a4e3d4_cgraph">
 <area shape="rect" title=" " alt="" coords="5,203,60,228"/>
-<area shape="rect" href="menuu_8c.html#a8de7e7b17cf867ab2665d47725e7cba0" title=" " alt="" coords="127,5,220,31"/>
+<area shape="rect" href="menuu_8c.html#a8de7e7b17cf867ab2665d47725e7cba0" title="Kysyy käyttäjältä kierrosmäärän (generations)." alt="" coords="127,5,220,31"/>
 <area shape="poly" title=" " alt="" coords="33,202,40,170,53,127,75,81,106,40,113,34,117,38,110,44,79,83,58,129,45,171,39,203"/>
-<area shape="rect" href="menuu_8c.html#ac8b09cfa59145b6f5f19256b32446d55" title=" " alt="" coords="134,55,213,80"/>
+<area shape="rect" href="menuu_8c.html#ac8b09cfa59145b6f5f19256b32446d55" title="Valikko valmiin kuvion tai tallennetun pelin lataamiseen." alt="" coords="134,55,213,80"/>
 <area shape="poly" title=" " alt="" coords="36,201,60,148,81,117,106,89,120,80,123,85,110,93,85,120,65,151,41,204"/>
-<area shape="rect" href="menuu_8c.html#a7da00863dda308fb78571713f3c178a3" title=" " alt="" coords="116,104,231,129"/>
+<area shape="rect" href="menuu_8c.html#a7da00863dda308fb78571713f3c178a3" title="Valikko pelitavan valintaan (New Game / Files)." alt="" coords="116,104,231,129"/>
 <area shape="poly" title=" " alt="" coords="42,201,69,170,106,138,116,133,119,137,110,143,73,174,46,204"/>
-<area shape="rect" href="menuu_8c.html#a2d1a9faf24d7ccfc52ccafe2e08befd3" title=" " alt="" coords="108,153,239,179"/>
+<area shape="rect" href="menuu_8c.html#a2d1a9faf24d7ccfc52ccafe2e08befd3" title="Hoitaa pelin päättymisen, tallennuksen ja poistumisen." alt="" coords="108,153,239,179"/>
 <area shape="poly" title=" " alt="" coords="60,203,122,181,124,186,62,208"/>
-<area shape="rect" href="menuu_8c.html#aaa28cf5111739f1e3aee62f41572d346" title=" " alt="" coords="128,203,219,228"/>
+<area shape="rect" href="menuu_8c.html#aaa28cf5111739f1e3aee62f41572d346" title="Lukee pelin asetukset (config.txt) tiedostosta." alt="" coords="128,203,219,228"/>
 <area shape="poly" title=" " alt="" coords="61,213,114,213,114,218,61,218"/>
-<area shape="rect" href="menuu_8c.html#acc3146d8775d747b196ca15da5bee2d7" title=" " alt="" coords="125,252,221,277"/>
+<area shape="rect" href="menuu_8c.html#acc3146d8775d747b196ca15da5bee2d7" title="Lataa pelikuvion tekstitiedostosta pelilaudalle." alt="" coords="125,252,221,277"/>
 <area shape="poly" title=" " alt="" coords="62,222,124,245,122,250,60,227"/>
-<area shape="rect" href="menuu_8c.html#a7f3db509b04b31b00f287fa6b8959fad" title=" " alt="" coords="144,301,203,327"/>
+<area shape="rect" href="menuu_8c.html#a7f3db509b04b31b00f287fa6b8959fad" title="Näyttää pelin päävalikon (Play / Quit)." alt="" coords="144,301,203,327"/>
 <area shape="poly" title=" " alt="" coords="46,227,73,256,109,286,132,298,129,303,107,291,69,260,42,230"/>
-<area shape="rect" href="menuu_8c.html#ac3812ca435ffaa4f622dc7fb8af8bfa9" title=" " alt="" coords="128,351,219,376"/>
+<area shape="rect" href="menuu_8c.html#ac3812ca435ffaa4f622dc7fb8af8bfa9" title="Uuden pelin asetusten konfigurointivalikko." alt="" coords="128,351,219,376"/>
 <area shape="poly" title=" " alt="" coords="41,227,65,279,85,310,110,336,118,342,115,346,106,340,81,313,61,282,36,229"/>
 <area shape="rect" href="gameoflife1_8c.html#addc0125675ca44ed1f99eb41bd021407" title="Käynnistää pelin pääsilmukan." alt="" coords="125,473,221,499"/>
 <area shape="poly" title=" " alt="" coords="41,227,68,296,110,386,157,461,153,464,106,389,63,298,36,229"/>
-<area shape="rect" href="menuu_8c.html#a14fe1e0c3a7f3b45ce2cc1a3707866bb" title=" " alt="" coords="316,129,411,155"/>
+<area shape="rect" href="menuu_8c.html#a14fe1e0c3a7f3b45ce2cc1a3707866bb" title="Tallentaa pelin konfiguraation (asetukset) tekstitiedostoon." alt="" coords="316,129,411,155"/>
 <area shape="poly" title=" " alt="" coords="239,155,302,147,303,152,239,160"/>
-<area shape="rect" href="menuu_8c.html#a49d6322065eff79dffb106e27272b184" title=" " alt="" coords="314,179,413,204"/>
+<area shape="rect" href="menuu_8c.html#a49d6322065eff79dffb106e27272b184" title="Tallentaa pelilaudan nykytilan tiedostoon." alt="" coords="314,179,413,204"/>
 <area shape="poly" title=" " alt="" coords="239,172,301,180,300,186,239,177"/>
-<area shape="rect" href="menuu_8c.html#a0634b9a4034bcbc30b63d334f4bd35a8" title=" " alt="" coords="313,276,413,301"/>
+<area shape="rect" href="menuu_8c.html#a0634b9a4034bcbc30b63d334f4bd35a8" title="Valikko biomin valintaan (Snow / Forest)." alt="" coords="313,276,413,301"/>
 <area shape="poly" title=" " alt="" coords="208,348,238,336,286,310,304,303,306,308,288,315,240,340,210,353"/>
-<area shape="rect" href="menuu_8c.html#a590b239da75eea6270577d2283baadb8" title=" " alt="" coords="320,325,407,351"/>
+<area shape="rect" href="menuu_8c.html#a590b239da75eea6270577d2283baadb8" title="Valikko pelilaudan koon valintaan (Big / Small)." alt="" coords="320,325,407,351"/>
 <area shape="poly" title=" " alt="" coords="219,355,306,343,307,348,219,360"/>
-<area shape="rect" href="menuu_8c.html#a436c8774aba580fcdba20c5ffa93c324" title=" " alt="" coords="300,375,427,400"/>
+<area shape="rect" href="menuu_8c.html#a436c8774aba580fcdba20c5ffa93c324" title="Valikko populaation tyypin valintaan." alt="" coords="300,375,427,400"/>
 <area shape="poly" title=" " alt="" coords="219,366,287,375,286,380,219,372"/>
 <area shape="rect" href="gameoflife1_8c.html#ac8f3e5dc7e159c60e7f94424a90d2a42" title="Laskee &quot;nopeiden&quot; (tyyppi 2) naapureiden määrän." alt="" coords="287,424,439,449"/>
 <area shape="poly" title=" " alt="" coords="221,471,300,450,301,455,222,476"/>
@@ -254,12 +270,19 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Näyttää pelin päävalikon (Play / Quit). </p>
+<ul>
+<li>Luodaan ncurses-ikkuna, jossa käyttäjä voi valita nuolinäppäimillä haluaako pelata vai lopettaa.</li>
+<li><dl class="section return"><dt>Returns</dt><dd>int 0 jos käyttäjä valitsee "Play", 1 jos "Quit". </dd></dl>
+</li>
+</ul>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="main_8c_a7f3db509b04b31b00f287fa6b8959fad_icgraph.png" border="0" usemap="#amain_8c_a7f3db509b04b31b00f287fa6b8959fad_icgraph" alt=""/></div>
 <map name="amain_8c_a7f3db509b04b31b00f287fa6b8959fad_icgraph" id="amain_8c_a7f3db509b04b31b00f287fa6b8959fad_icgraph">
-<area shape="rect" title=" " alt="" coords="108,5,167,31"/>
+<area shape="rect" title="Näyttää pelin päävalikon (Play / Quit)." alt="" coords="108,5,167,31"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
@@ -282,17 +305,24 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Uuden pelin asetusten konfigurointivalikko. </p>
+<ul>
+<li>Käyttäjä voi säätää tässä valikossa Biomin, Populaation ja Laudan koon ennen pelin aloitusta ("Start").</li>
+<li><dl class="section return"><dt>Returns</dt><dd>int Palauttaa 3 kun käyttäjä valitsee "Start". </dd></dl>
+</li>
+</ul>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="main_8c_afa75e260affd6f3462251617a835265d_cgraph.png" border="0" usemap="#amain_8c_afa75e260affd6f3462251617a835265d_cgraph" alt=""/></div>
 <map name="amain_8c_afa75e260affd6f3462251617a835265d_cgraph" id="amain_8c_afa75e260affd6f3462251617a835265d_cgraph">
-<area shape="rect" title=" " alt="" coords="5,55,96,80"/>
-<area shape="rect" href="menuu_8c.html#a0634b9a4034bcbc30b63d334f4bd35a8" title=" " alt="" coords="157,5,257,31"/>
+<area shape="rect" title="Uuden pelin asetusten konfigurointivalikko." alt="" coords="5,55,96,80"/>
+<area shape="rect" href="menuu_8c.html#a0634b9a4034bcbc30b63d334f4bd35a8" title="Valikko biomin valintaan (Snow / Forest)." alt="" coords="157,5,257,31"/>
 <area shape="poly" title=" " alt="" coords="91,52,152,32,154,37,92,57"/>
-<area shape="rect" href="menuu_8c.html#a590b239da75eea6270577d2283baadb8" title=" " alt="" coords="164,55,251,80"/>
+<area shape="rect" href="menuu_8c.html#a590b239da75eea6270577d2283baadb8" title="Valikko pelilaudan koon valintaan (Big / Small)." alt="" coords="164,55,251,80"/>
 <area shape="poly" title=" " alt="" coords="96,65,150,65,150,70,96,70"/>
-<area shape="rect" href="menuu_8c.html#a436c8774aba580fcdba20c5ffa93c324" title=" " alt="" coords="144,104,271,129"/>
+<area shape="rect" href="menuu_8c.html#a436c8774aba580fcdba20c5ffa93c324" title="Valikko populaation tyypin valintaan." alt="" coords="144,104,271,129"/>
 <area shape="poly" title=" " alt="" coords="92,77,154,97,152,102,91,83"/>
 </map>
 </div>
@@ -301,7 +331,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="main_8c_afa75e260affd6f3462251617a835265d_icgraph.png" border="0" usemap="#amain_8c_afa75e260affd6f3462251617a835265d_icgraph" alt=""/></div>
 <map name="amain_8c_afa75e260affd6f3462251617a835265d_icgraph" id="amain_8c_afa75e260affd6f3462251617a835265d_icgraph">
-<area shape="rect" title=" " alt="" coords="108,5,199,31"/>
+<area shape="rect" title="Uuden pelin asetusten konfigurointivalikko." alt="" coords="108,5,199,31"/>
 <area shape="rect" href="main_8c.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title=" " alt="" coords="5,5,60,31"/>
 <area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
 </map>
