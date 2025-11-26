@@ -1,3 +1,15 @@
+/**
+ * @file main.c
+ * @brief Ohjelman käynnistys ja pääsilmukka.
+ * @author e2402230
+ * @version 1.0
+ * @date 2025-11-26
+ *
+ * @details Tämä tiedosto sisältää main()-funktion, joka alustaa
+ * ncurses-kirjaston ja hallitsee siirtymiä valikoiden (Menu),
+ * asetusten (Settings) ja itse pelin (Game) välillä.
+ */
+
 #include <ncurses.h>
 #include <stdio.h>
 #include "Boardsize.h"
@@ -10,13 +22,25 @@ int NewGame(void);
 int fileMenu(void);
 
 //globaalit muuttujat
+/** * @brief Pelin maksimikierrosmäärä. 
+ * @note Tätä muokataan askRounds()-funktiossa ja luetaan pelisilmukassa.
+ */
 int maxGenerations = 0;
+/** @brief Valittu pelilaudan koko (rivit ja sarakkeet). */
 BoardSize selected_board;
+/** @brief Valittu pelimoodi (Normal, Fast, Both). */
 GameMode selected_mode;
+/** @brief Valittu biomi (Snow, Forest). */
 Biome selected_biome;
 
 
-
+/**
+ * @brief Pääohjelma.
+ * * Alustaa ncurses-näytön ja pyörittää while-silmukkaa, jossa
+ * käyttäjä navigoi valikoissa. Ohjelma päättyy, kun menu()-funktio
+ * palauttaa lopetuskomennon.
+ * * @return int 0, kun ohjelma suoritetaan onnistuneesti.
+ */
 int main() {
     initscr();
      cbreak();
