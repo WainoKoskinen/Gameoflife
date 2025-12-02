@@ -1,0 +1,12 @@
+<map id="gameoflife1.c" name="gameoflife1.c">
+<area shape="rect" id="Node000001" title="Sisältää pelin pääsilmukan ja logiikan säännöt." alt="" coords="97,5,207,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,72,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,33,70,74,67,69,132,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="110,152,194,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="150,32,137,79,138,110,145,138,140,140,133,110,132,78,145,30"/>
+<area shape="rect" id="Node000004" href="$Boardsize_8h.html" title="Pelin vakiot, tietotyypit ja funktioiden esittelyt." alt="" coords="147,79,245,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="162,30,184,66,179,68,157,32"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="270,79,341,104"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="178,28,269,70,267,75,176,33"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="191,106,169,142,164,139,186,103"/>
+</map>

@@ -1,0 +1,14 @@
+<map id="menuu.c" name="menuu.c">
+<area shape="rect" id="Node000001" title="Käyttöliittymän, valikoiden ja tiedostonkäsittelyn toteutus." alt="" coords="166,5,245,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,72,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,33,79,76,77,71,178,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="97,79,167,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,33,156,71,152,67,191,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="206,152,290,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="211,30,243,138,238,139,206,32"/>
+<area shape="rect" id="Node000005" href="$Boardsize_8h.html" title="Pelin vakiot, tietotyypit ja funktioiden esittelyt." alt="" coords="243,79,341,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="221,29,269,68,266,72,218,33"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="366,79,437,104"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="238,28,357,71,356,76,236,33"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="287,106,265,142,260,139,282,103"/>
+</map>

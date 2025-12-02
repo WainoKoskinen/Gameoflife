@@ -1,0 +1,199 @@
+\doxysection{gameoflife1.\+c File Reference}
+\hypertarget{gameoflife1_8c}{}\label{gameoflife1_8c}\index{gameoflife1.c@{gameoflife1.c}}
+
+
+Sisältää pelin pääsilmukan ja logiikan säännöt.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$ncurses.\+h$>$}\newline
+{\ttfamily \#include "{}Boardsize.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for gameoflife1.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=332pt]{gameoflife1_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{gameoflife1_8c_ac8f3e5dc7e159c60e7f94424a90d2a42}{Count\+Fast\+Neighbors}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]}, int row, int col)
+\begin{DoxyCompactList}\small\item\em Laskee "{}nopeiden"{} (tyyppi 2) naapureiden määrän. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{gameoflife1_8c_a390a322389cc3584fade311f1ed0bca2}{Count\+Live\+Neighbors}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]}, int row, int col)
+\begin{DoxyCompactList}\small\item\em Laskee "{}normaalien"{} (tyyppi 1) naapureiden määrän. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{gameoflife1_8c_a29a278ea70fd083f6091d9ae8b1b5ff4}{Has\+Live\+Cells}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
+\begin{DoxyCompactList}\small\item\em Tarkistaa onko laudalla yhtään normaalia elävää solua. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{gameoflife1_8c_ac01247a823e6a95efeb2ffad22c66f3f}{Has\+Fast\+Live\+Cells}} (int rows, int cols, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]})
+\begin{DoxyCompactList}\small\item\em Tarkistaa onko laudalla yhtään nopeaa elävää solua. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{gameoflife1_8c_addc0125675ca44ed1f99eb41bd021407}{start\+\_\+game}} (\mbox{\hyperlink{structBoardSize}{Board\+Size}} size, \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} mode, \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} biome, \mbox{\hyperlink{structcell}{cell}} board\mbox{[}size.\+rows\mbox{]}\mbox{[}size.\+cols\mbox{]})
+\begin{DoxyCompactList}\small\item\em Käynnistää pelin pääsilmukan. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Sisältää pelin pääsilmukan ja logiikan säännöt. 
+
+file\+: \doxylink{gameoflife1_8c}{gameoflife1.\+c} author\+: e2402230 date\+: 21.\+09.\+2025 version\+: 1.\+0
+
+Game of Lifen säännöt tässä toteutuksessa\+:
+\begin{DoxyItemize}
+\item Solu kuolee yksinäisyyteen (0-\/1 naapuria).
+\item Solu kuolee ylikansoitukseen (4+ naapuria).
+\item Solu selviää 2-\/3 naapurilla.
+\item Uusi solu syntyy 3 naapurilla.
+\item Eri biomit ja moodit muuttavat näitä rajoja hieman. 
+\end{DoxyItemize}
+
+\doxysubsection{Function Documentation}
+\Hypertarget{gameoflife1_8c_ac8f3e5dc7e159c60e7f94424a90d2a42}\label{gameoflife1_8c_ac8f3e5dc7e159c60e7f94424a90d2a42} 
+\index{gameoflife1.c@{gameoflife1.c}!CountFastNeighbors@{CountFastNeighbors}}
+\index{CountFastNeighbors@{CountFastNeighbors}!gameoflife1.c@{gameoflife1.c}}
+\doxysubsubsection{\texorpdfstring{CountFastNeighbors()}{CountFastNeighbors()}}
+{\footnotesize\ttfamily int Count\+Fast\+Neighbors (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]},  }\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})}
+
+
+
+Laskee "{}nopeiden"{} (tyyppi 2) naapureiden määrän. 
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em rows} & Laudan rivit. \\
+\hline
+{\em cols} & Laudan sarakkeet. \\
+\hline
+{\em board} & Pelilauta. \\
+\hline
+{\em row} & Solun rivi. \\
+\hline
+{\em col} & Solun sarake. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int Naapureiden määrä (0-\/8). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gameoflife1_8c_ac8f3e5dc7e159c60e7f94424a90d2a42_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{gameoflife1_8c_a390a322389cc3584fade311f1ed0bca2}\label{gameoflife1_8c_a390a322389cc3584fade311f1ed0bca2} 
+\index{gameoflife1.c@{gameoflife1.c}!CountLiveNeighbors@{CountLiveNeighbors}}
+\index{CountLiveNeighbors@{CountLiveNeighbors}!gameoflife1.c@{gameoflife1.c}}
+\doxysubsubsection{\texorpdfstring{CountLiveNeighbors()}{CountLiveNeighbors()}}
+{\footnotesize\ttfamily int Count\+Live\+Neighbors (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]},  }\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})}
+
+
+
+Laskee "{}normaalien"{} (tyyppi 1) naapureiden määrän. 
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em rows} & Laudan rivit. \\
+\hline
+{\em cols} & Laudan sarakkeet. \\
+\hline
+{\em board} & Pelilauta. \\
+\hline
+{\em row} & Solun rivi. \\
+\hline
+{\em col} & Solun sarake. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int Naapureiden määrä (0-\/8). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gameoflife1_8c_a390a322389cc3584fade311f1ed0bca2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{gameoflife1_8c_ac01247a823e6a95efeb2ffad22c66f3f}\label{gameoflife1_8c_ac01247a823e6a95efeb2ffad22c66f3f} 
+\index{gameoflife1.c@{gameoflife1.c}!HasFastLiveCells@{HasFastLiveCells}}
+\index{HasFastLiveCells@{HasFastLiveCells}!gameoflife1.c@{gameoflife1.c}}
+\doxysubsubsection{\texorpdfstring{HasFastLiveCells()}{HasFastLiveCells()}}
+{\footnotesize\ttfamily int Has\+Fast\+Live\+Cells (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Tarkistaa onko laudalla yhtään nopeaa elävää solua. 
+
+\begin{DoxyReturn}{Returns}
+1 jos on, 0 jos ei. 
+\end{DoxyReturn}
+Here is the caller graph for this function\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gameoflife1_8c_ac01247a823e6a95efeb2ffad22c66f3f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{gameoflife1_8c_a29a278ea70fd083f6091d9ae8b1b5ff4}\label{gameoflife1_8c_a29a278ea70fd083f6091d9ae8b1b5ff4} 
+\index{gameoflife1.c@{gameoflife1.c}!HasLiveCells@{HasLiveCells}}
+\index{HasLiveCells@{HasLiveCells}!gameoflife1.c@{gameoflife1.c}}
+\doxysubsubsection{\texorpdfstring{HasLiveCells()}{HasLiveCells()}}
+{\footnotesize\ttfamily int Has\+Live\+Cells (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}rows\mbox{]}\mbox{[}cols\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Tarkistaa onko laudalla yhtään normaalia elävää solua. 
+
+\begin{DoxyReturn}{Returns}
+1 jos on, 0 jos ei. 
+\end{DoxyReturn}
+Here is the caller graph for this function\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=345pt]{gameoflife1_8c_a29a278ea70fd083f6091d9ae8b1b5ff4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{gameoflife1_8c_addc0125675ca44ed1f99eb41bd021407}\label{gameoflife1_8c_addc0125675ca44ed1f99eb41bd021407} 
+\index{gameoflife1.c@{gameoflife1.c}!start\_game@{start\_game}}
+\index{start\_game@{start\_game}!gameoflife1.c@{gameoflife1.c}}
+\doxysubsubsection{\texorpdfstring{start\_game()}{start\_game()}}
+{\footnotesize\ttfamily void start\+\_\+game (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structBoardSize}{Board\+Size}}}]{size,  }\item[{\mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}}}]{mode,  }\item[{\mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}}}]{biome,  }\item[{\mbox{\hyperlink{structcell}{cell}}}]{board\mbox{[}size.\+rows\mbox{]}\mbox{[}size.\+cols\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Käynnistää pelin pääsilmukan. 
+
+
+\begin{DoxyItemize}
+\item Hoitaa piirtämisen ncurses-\/kirjastolla, laskee sukupolvet ja hallitsee pelin nopeutta. Sisältää tarkistuksen ikkunan koolle.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em size} & Pelilaudan koko (rivit ja sarakkeet). \\
+\hline
+{\em mode} & Pelimoodi (NORMAL, FAST, BOTH). \\
+\hline
+{\em biome} & Valittu biomi (SNOW, FOREST). \\
+\hline
+{\em board} & Osoitin pelilautataulukkoon. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}Here is the call graph for this function\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=303pt]{gameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=229pt]{gameoflife1_8c_addc0125675ca44ed1f99eb41bd021407_icgraph}
+\end{center}
+\end{figure}

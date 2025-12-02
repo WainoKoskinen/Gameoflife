@@ -1,0 +1,187 @@
+\doxysection{main.\+c File Reference}
+\hypertarget{main_8c}{}\label{main_8c}\index{main.c@{main.c}}
+{\ttfamily \#include $<$ncurses.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include "{}Boardsize.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for main.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=306pt]{main_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8c_a7f3db509b04b31b00f287fa6b8959fad}{menu}} (void)
+\begin{DoxyCompactList}\small\item\em Näyttää pelin päävalikon (Play / Quit). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8c_a7da00863dda308fb78571713f3c178a3}{Game\+Settings}} (void)
+\begin{DoxyCompactList}\small\item\em Valikko pelitavan valintaan (New Game / Files). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8c_afa75e260affd6f3462251617a835265d}{New\+Game}} (void)
+\begin{DoxyCompactList}\small\item\em Uuden pelin asetusten konfigurointivalikko. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8c_a8572dabb9e22a8b01936807e5ad9deb7}{file\+Menu}} (void)
+\begin{DoxyCompactList}\small\item\em Valikko valmiin kuvion tai tallennetun pelin lataamiseen. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8c_ad160f9e19ae255ecd57b10d823217c39}{max\+Generations}} = 0
+\item 
+\mbox{\hyperlink{structBoardSize}{Board\+Size}} \mbox{\hyperlink{main_8c_a423d2fcb7d15e1d7dd0bc8ea8f70c924}{selected\+\_\+board}}
+\item 
+\mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} \mbox{\hyperlink{main_8c_a08d93941b2a43f7e10c4c58d607e0e6f}{selected\+\_\+mode}}
+\item 
+\mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} \mbox{\hyperlink{main_8c_a41c586d4a31bb88ee0aa394d288a5684}{selected\+\_\+biome}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8c_a8572dabb9e22a8b01936807e5ad9deb7}\label{main_8c_a8572dabb9e22a8b01936807e5ad9deb7} 
+\index{main.c@{main.c}!fileMenu@{fileMenu}}
+\index{fileMenu@{fileMenu}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{fileMenu()}{fileMenu()}}
+{\footnotesize\ttfamily int file\+Menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Valikko valmiin kuvion tai tallennetun pelin lataamiseen. 
+
+
+\begin{DoxyItemize}
+\item \begin{DoxyReturn}{Returns}
+ready Valittu kuvio-\/enum (Blinker, Glider tai Saved\+Game). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=216pt]{main_8c_a8572dabb9e22a8b01936807e5ad9deb7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8c_a7da00863dda308fb78571713f3c178a3}\label{main_8c_a7da00863dda308fb78571713f3c178a3} 
+\index{main.c@{main.c}!GameSettings@{GameSettings}}
+\index{GameSettings@{GameSettings}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{GameSettings()}{GameSettings()}}
+{\footnotesize\ttfamily int Game\+Settings (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Valikko pelitavan valintaan (New Game / Files). 
+
+
+\begin{DoxyItemize}
+\item \begin{DoxyReturn}{Returns}
+int 0 jos "{}\+New Game"{}, 1 jos "{}\+Files"{} (tallennetun lataus). 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=243pt]{main_8c_a7da00863dda308fb78571713f3c178a3_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+\index{main.c@{main.c}!main@{main}}
+\index{main@{main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8c_a7f3db509b04b31b00f287fa6b8959fad}\label{main_8c_a7f3db509b04b31b00f287fa6b8959fad} 
+\index{main.c@{main.c}!menu@{menu}}
+\index{menu@{menu}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{menu()}{menu()}}
+{\footnotesize\ttfamily int menu (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Näyttää pelin päävalikon (Play / Quit). 
+
+
+\begin{DoxyItemize}
+\item Luodaan ncurses-\/ikkuna, jossa käyttäjä voi valita nuolinäppäimillä haluaako pelata vai lopettaa.
+\item \begin{DoxyReturn}{Returns}
+int 0 jos käyttäjä valitsee "{}\+Play"{}, 1 jos "{}\+Quit"{}. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=201pt]{main_8c_a7f3db509b04b31b00f287fa6b8959fad_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8c_afa75e260affd6f3462251617a835265d}\label{main_8c_afa75e260affd6f3462251617a835265d} 
+\index{main.c@{main.c}!NewGame@{NewGame}}
+\index{NewGame@{NewGame}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{NewGame()}{NewGame()}}
+{\footnotesize\ttfamily int New\+Game (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Uuden pelin asetusten konfigurointivalikko. 
+
+
+\begin{DoxyItemize}
+\item Käyttäjä voi säätää tässä valikossa Biomin, Populaation ja Laudan koon ennen pelin aloitusta ("{}\+Start"{}).
+\item \begin{DoxyReturn}{Returns}
+int Palauttaa 3 kun käyttäjä valitsee "{}\+Start"{}. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=279pt]{main_8c_afa75e260affd6f3462251617a835265d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=225pt]{main_8c_afa75e260affd6f3462251617a835265d_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{main_8c_ad160f9e19ae255ecd57b10d823217c39}\label{main_8c_ad160f9e19ae255ecd57b10d823217c39} 
+\index{main.c@{main.c}!maxGenerations@{maxGenerations}}
+\index{maxGenerations@{maxGenerations}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{maxGenerations}{maxGenerations}}
+{\footnotesize\ttfamily int max\+Generations = 0}
+
+\Hypertarget{main_8c_a41c586d4a31bb88ee0aa394d288a5684}\label{main_8c_a41c586d4a31bb88ee0aa394d288a5684} 
+\index{main.c@{main.c}!selected\_biome@{selected\_biome}}
+\index{selected\_biome@{selected\_biome}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{selected\_biome}{selected\_biome}}
+{\footnotesize\ttfamily \mbox{\hyperlink{Boardsize_8h_addc943e48d3e353239a2d443df95bd5b}{Biome}} selected\+\_\+biome}
+
+\Hypertarget{main_8c_a423d2fcb7d15e1d7dd0bc8ea8f70c924}\label{main_8c_a423d2fcb7d15e1d7dd0bc8ea8f70c924} 
+\index{main.c@{main.c}!selected\_board@{selected\_board}}
+\index{selected\_board@{selected\_board}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{selected\_board}{selected\_board}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structBoardSize}{Board\+Size}} selected\+\_\+board}
+
+\Hypertarget{main_8c_a08d93941b2a43f7e10c4c58d607e0e6f}\label{main_8c_a08d93941b2a43f7e10c4c58d607e0e6f} 
+\index{main.c@{main.c}!selected\_mode@{selected\_mode}}
+\index{selected\_mode@{selected\_mode}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{selected\_mode}{selected\_mode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{Boardsize_8h_aaf5ef5a17b53e9997c837b07015589de}{Game\+Mode}} selected\+\_\+mode}
+
