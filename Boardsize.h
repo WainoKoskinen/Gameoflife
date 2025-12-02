@@ -43,7 +43,7 @@ typedef enum {
 typedef enum {
     BIOME_SNOW = 0,   /**< Snow biome: stricter survival rules */
     BIOME_FOREST = 1, /**< Forest biome: looser rules */
-    BIOME_BOTH = 2    /**< Split biome: Top is Forest, Bottom is Snow */
+    BIOME_BOTH = 2    /**< Split biome: left is Forest, right is Snow */
 } Biome;
 
 /**

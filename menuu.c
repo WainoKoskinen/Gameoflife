@@ -3,7 +3,6 @@
  * @brief Implementation of UI, menus, and file handling.
  * @author e2402230
  * @date 2025-11-26
-
  * @details This file contains all ncurses-based menus, user input reading,
  * and game state saving/loading functionality.
  */

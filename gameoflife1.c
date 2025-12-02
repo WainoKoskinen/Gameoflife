@@ -2,11 +2,9 @@
  * file:    gameoflife1.c
  * author:  e2402230
  * date:    21.09.2025
- * version: 1.1
  *
  *@file gameoflife1.c
  * @brief Contains the main game loop and logic rules.
- *
  * @details Game of Life rules in this implementation:
  * - Cell dies of loneliness (0-1 neighbors).
  * - Cell dies of overpopulation (4+ neighbors).
@@ -69,7 +67,7 @@ void start_game(BoardSize size, GameMode mode, Biome biome, cell board[size.rows
                 Biome effective_biome = biome;
                 
                 if (biome == BIOME_BOTH) {
-                    // --- CHANGED LOGIC: LEFT / RIGHT SPLIT ---
+                   
                     // Left half is Snow, Right half is Forest
                     if (column < size.cols / 2) {
                         effective_biome = BIOME_SNOW;
@@ -182,7 +180,7 @@ void start_game(BoardSize size, GameMode mode, Biome biome, cell board[size.rows
                     if (biome == BIOME_FOREST) {
                         color_pair = 4; // Green
                     } else if (biome == BIOME_BOTH) {
-                        // --- CHANGED LOGIC: LEFT / RIGHT SPLIT ---
+                      
                         // Check split: Left is Snow (White), Right is Forest (Green)
                         if (column < size.cols / 2) {
                             color_pair = 2; // White
@@ -282,8 +280,3 @@ int HasFastLiveCells(int rows, int cols,cell board[rows][cols])
         return 1;
   return 0;
 }
-
-/**
- * brief: License Information
- * ... (License text kept as provided) ...
- */

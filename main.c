@@ -2,7 +2,6 @@
  * @file main.c
  * @brief Program entry point and main loop.
  * @author e2402230
- * @version 1.1
  * @date 2025-11-26
  *
  * @details This file contains the main() function which initializes
