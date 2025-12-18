@@ -19,4 +19,4 @@ Spawn patterns like Blinker and Glider.
 
 Includes: Makefile, Ncurses, and Doxyfile.
 
-e2402230
+e2402230, Wäinö Koskinen
